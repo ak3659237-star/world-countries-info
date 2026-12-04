@@ -1,17 +1,18 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>World Countries Info Hub</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>বিশ্ব দেশের তথ্য ডিরেক্টরি</title>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #090d16; color: #f1f5f9; padding: 10px; }
-    .app { max-width: 1020px; margin: 0 auto; }
-    .top-box { background: #131c2e; border: 1px solid #26334d; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
-    .title { font-size: 18px; font-weight: 800; color: #38bdf8; margin-bottom: 6px; }
-    .controls { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
-    input, select, button { padding: 8px 10px; border-radius: 8px; border: 1px solid #2b3a55; font-size: 13px; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: #090d16; color: #f8fafc; padding: 12px; }
+    .app { max-width: 1100px; margin: 0 auto; }
+    .panel { background: #131c2e; border: 1px solid #26334d; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+    h1 { margin: 0 0 4px; font-size: 18px; }
+    .sub { font-size: 12px; color: #94a3b8; margin-bottom: 10px; }
+    .bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    input, select, button { padding: 8px 10px; border-radius: 8px; border: 1px solid #334155; font-size: 13px; }
     input, select { background: #0f172a; color: #f8fafc; flex: 1; min-width: 140px; }
     button { background: #1d4ed8; color: #fff; border: none; font-weight: 600; cursor: pointer; }
     button.sec { background: #1e293b; border: 1px solid #334155; }
@@ -29,50 +30,64 @@
 </head>
 <body>
   <div class="app">
-    <div class="top-box">
-      <div class="title">🌐 বিশ্ব দেশের তথ্য ডিরেক্টরি (Countries Info Tool)</div>
-      <div id="status" style="font-size:12px;color:#cbd5e1;">দেশের তালিকা লোড হচ্ছে...</div>
-      <div class="controls">
-        <button class="sec active" onclick="setRegion(this, 'ALL')">সব অঞ্চল</button>
-        <button class="sec" onclick="setRegion(this, 'Asia')">Asia</button>
-        <button class="sec" onclick="setRegion(this, 'Europe')">Europe</button>
-        <button class="sec" onclick="setRegion(this, 'Americas')">Americas</button>
-        <button class="sec" onclick="setRegion(this, 'Africa')">Africa</button>
-        <button class="sec" onclick="setRegion(this, 'Oceania')">Oceania</button>
+    <div class="panel">
+      <h1>🌐 বিশ্ব দেশের তথ্য ডিরেক্টরি (Countries Info Tool)</h1>
+      <div class="sub" id="status">ডেটা লোড হচ্ছে...</div>
+      <div class="bar" id="regionBar">
+        <button class="sec active" data-region="ALL">সব অঞ্চল</button>
+        <button class="sec" data-region="Asia">Asia</button>
+        <button class="sec" data-region="Europe">Europe</button>
+        <button class="sec" data-region="Americas">Americas</button>
+        <button class="sec" data-region="Africa">Africa</button>
+        <button class="sec" data-region="Oceania">Oceania</button>
       </div>
-      <div class="controls">
-        <input type="text" id="qInput" placeholder="দেশের নাম, রাজধানী বা কোড লিখুন..." oninput="render()" />
-        <select id="sortSel" onchange="render()">
-          <option value="name">নাম অনুযায়ী (A-Z)</option>
+      <div class="bar">
+        <input id="qInput" type="search" placeholder="দেশের নাম, রাজধানী বা কোড খুঁজুন..." />
+        <select id="sortSel">
+          <option value="name_asc">নাম অনুযায়ী (A-Z)</option>
           <option value="pop_desc">জনসংখ্যা (বেশি থেকে কম)</option>
-          <option value="tv_desc">টিভি চ্যানেল সংখ্যা (বেশি থেকে কম)</option>
+          <option value="tv_desc">টিভি চ্যানেল (বেশি থেকে কম)</option>
         </select>
       </div>
     </div>
-    <div id="stats" class="stats"></div>
-    <div id="grid" class="grid"></div>
+    <div class="stats" id="stats"></div>
+    <div class="grid" id="grid"></div>
   </div>
   <script>
     let countries = [];
     let regionFilter = "ALL";
-    function setRegion(btn, reg) {
-      document.querySelectorAll(".sec").forEach(b => b.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      regionFilter = reg;
-      render();
+
+    function fmtNum(n) {
+      return Number(n || 0).toLocaleString("en-IN");
     }
-    function fmtNum(n) { return Number(n || 0).toLocaleString("en-IN"); }
+
+    function getTvCount(c) {
+      if (c.tv_media_profile && typeof c.tv_media_profile.total_channels === "number") {
+        return c.tv_media_profile.total_channels;
+      }
+      return Number(c.tv_channels || 0);
+    }
+
+    function getTzText(c) {
+      if (Array.isArray(c.timezones) && c.timezones.length) {
+        return c.timezones.join(", ");
+      }
+      return "UTC+00:00";
+    }
+
     function render() {
       const q = document.getElementById("qInput").value.toLowerCase().trim();
       const sortBy = document.getElementById("sortSel").value;
       let list = countries.filter(c => {
         if (regionFilter !== "ALL" && c.region !== regionFilter) return false;
         if (!q) return true;
-        return [c.name, c.code, c.capital, c.region].join(" ").toLowerCase().includes(q);
+        const tz = getTzText(c);
+        return [c.name, c.code, c.capital, c.region, tz].join(" ").toLowerCase().includes(q);
       });
       if (sortBy === "pop_desc") list.sort((a, b) => (b.population || 0) - (a.population || 0));
-      else if (sortBy === "tv_desc") list.sort((a, b) => (b.tv_channels || 0) - (a.tv_channels || 0));
+      else if (sortBy === "tv_desc") list.sort((a, b) => getTvCount(b) - getTvCount(a));
       else list.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+
       document.getElementById("stats").innerText = `দেখানো হচ্ছে: ${list.length} / মোট ${countries.length}টি দেশ`;
       document.getElementById("grid").innerHTML = list.map(c => `
         <div class="card">
@@ -85,22 +100,37 @@
           </div>
           <div class="row"><b>রাজধানী:</b> ${c.capital || "N/A"}</div>
           <div class="row"><b>জনসংখ্যা:</b> ${fmtNum(c.population)}</div>
-          <div class="row"><b>টিভি চ্যানেল:</b> ${fmtNum(c.tv_channels)}টি</div>
-          <a class="tv-link" href="index.html">📺 TV Hub খুলুন ➔</a>
+          <div class="row"><b>টাইম জোন:</b> ${getTzText(c)}</div>
+          <div class="row"><b>টিভি চ্যানেল:</b> ${fmtNum(getTvCount(c))}টি</div>
+          <a class="tv-link" href="https://ak3659237-star.github.io/openstream-tv/">📺 TV Hub খুলুন ➔</a>
         </div>
       `).join("");
     }
+
     async function init() {
       const statusEl = document.getElementById("status");
       try {
-        const res = await fetch("countries.json");
+        const res = await fetch("profiles/combined_country_profiles.json");
+        if (!res.ok) throw new Error("HTTP " + res.status);
         countries = await res.json();
-        statusEl.innerText = `মোট ${countries.length}টি দেশের জনসংখ্যা ও টিভি চ্যানেল তথ্য প্রস্তুত।`;
+        statusEl.innerText = `মোট ${countries.length}টি দেশের জনসংখ্যা, টাইম জোন ও টিভি চ্যানেল তথ্য প্রস্তুত।`;
         render();
-      } catch (e) {
-        statusEl.innerText = "তথ্য লোড করা যায়নি: " + e.message;
+      } catch (err) {
+        statusEl.innerText = "ডেটা লোড করা যায়নি: " + err.message;
       }
     }
+
+    document.querySelectorAll("#regionBar button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#regionBar button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        regionFilter = btn.dataset.region;
+        render();
+      });
+    });
+
+    document.getElementById("qInput").addEventListener("input", render);
+    document.getElementById("sortSel").addEventListener("change", render);
     init();
   </script>
 </body>

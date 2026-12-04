@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>বিশ্ব দেশের তথ্য ডিরেক্টরি</title>
+  <title>বিশ্ব দেশের তথ্য ও টাইম জোন</title>
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, sans-serif; background: #090d16; color: #f8fafc; padding: 12px; }
@@ -25,7 +25,8 @@
     .cname { font-weight: 800; font-size: 14px; }
     .code { font-size: 11px; color: #38bdf8; font-weight: 700; }
     .row { font-size: 12px; color: #cbd5e1; margin: 3px 0; }
-    .tv-link { display: inline-block; margin-top: 7px; font-size: 12px; color: #34d399; text-decoration: none; font-weight: 700; }
+    .tz-badge { color: #fbbf24; font-weight: 700; }
+    .tv-link { display: inline-block; margin-top: 8px; font-size: 12px; color: #34d399; text-decoration: none; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -54,6 +55,7 @@
     <div class="grid" id="grid"></div>
   </div>
   <script>
+    const TV_BASE_URL = "https://ak3659237-star.github.io/openstream-tv/";
     let countries = [];
     let regionFilter = "ALL";
 
@@ -75,14 +77,19 @@
       return "UTC+00:00";
     }
 
+    function getTvUrl(c) {
+      const code = encodeURIComponent(c.code || "");
+      const name = encodeURIComponent(c.name || "");
+      return `${TV_BASE_URL}?country=${code}&name=${name}`;
+    }
+
     function render() {
       const q = document.getElementById("qInput").value.toLowerCase().trim();
       const sortBy = document.getElementById("sortSel").value;
-      let list = countries.filter(c => {
+      const list = countries.filter(c => {
         if (regionFilter !== "ALL" && c.region !== regionFilter) return false;
         if (!q) return true;
-        const tz = getTzText(c);
-        return [c.name, c.code, c.capital, c.region, tz].join(" ").toLowerCase().includes(q);
+        return [c.name, c.code, c.capital, c.region, getTzText(c)].join(" ").toLowerCase().includes(q);
       });
       if (sortBy === "pop_desc") list.sort((a, b) => (b.population || 0) - (a.population || 0));
       else if (sortBy === "tv_desc") list.sort((a, b) => getTvCount(b) - getTvCount(a));
@@ -100,9 +107,9 @@
           </div>
           <div class="row"><b>রাজধানী:</b> ${c.capital || "N/A"}</div>
           <div class="row"><b>জনসংখ্যা:</b> ${fmtNum(c.population)}</div>
-          <div class="row"><b>টাইম জোন:</b> ${getTzText(c)}</div>
+          <div class="row"><b>টাইম জোন:</b> <span class="tz-badge">${getTzText(c)}</span></div>
           <div class="row"><b>টিভি চ্যানেল:</b> ${fmtNum(getTvCount(c))}টি</div>
-          <a class="tv-link" href="https://ak3659237-star.github.io/openstream-tv/">📺 TV Hub খুলুন ➔</a>
+          <a class="tv-link" href="${getTvUrl(c)}">📺 TV Hub খুলুন ➔</a>
         </div>
       `).join("");
     }

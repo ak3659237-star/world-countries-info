@@ -63,7 +63,7 @@ async function startApp(){
   }catch(e){syncTxt.innerText='🟡 অফলাইন ব্যাকআপ মোডে চলছে';syncTxt.style.color='#fbbf24';}
 }
 function stats(){p1.innerText='দেশ: '+data.length;p2.innerText='জনসংখ্যা: '+(data.reduce((a,b)=>a+b.population,0)/1e9).toFixed(2)+'B';p3.innerText='টিভি: '+data.reduce((a,b)=>a+b.tvChannels,0).toLocaleString();}
-function tvUrl(c){return `https://ak3659237-star.github.io/openstream-tv/?country=${encodeURIComponent(c.name)}&code=${encodeURIComponent(c.code)}`;}
+function tvUrl(c){return `tv.html?code=${encodeURIComponent(c.code)}&name=${encodeURIComponent(c.name)}`;}
 function df(d){return !d?'':(d>0?`<span class="up">(+${d.toLocaleString()}↑)</span>`:`<span class="dn">(${d.toLocaleString()}↓)</span>`);}
 function draw(){
   let s=q.value.toLowerCase(),r=reg.value,o=srt.value;

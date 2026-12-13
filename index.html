@@ -49,7 +49,7 @@ let data=[];
 async function startApp(){
   try{let r=await fetch('countries_full.json');data=await r.json();stats();draw();}catch(e){}
   try{
-    let [pr,tr]=await Promise.all([fetch('https://restcountries.com/v3.1/all?fields=cca2,population,capital'),fetch('https://iptv-org.github.io/api/channels.json')]);
+    let [pr,tr]=await Promise.all([fetch('https://raw.githubusercontent.com/mledoze/countries/master/countries.json').catch(()=>null),fetch('https://iptv-org.github.io/api/channels.json')]);
     let pl=await pr.json(),tl=await tr.json(),pm={},tm={};
     if(Array.isArray(pl))pl.forEach(x=>{if(x.cca2)pm[x.cca2.toUpperCase()]=x});
     if(Array.isArray(tl))tl.forEach(x=>{let k=(x.country||'').toUpperCase().trim();if(k)tm[k]=(tm[k]||0)+1});

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global & Indian Free TV Hub — 11,453+ Channels</title>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #090d16; color: #f1f5f9; padding: 10px; }
+    .app { max-width: 1000px; margin: 0 auto; }
+    .player-card, .box { background: #131c2e; border: 1px solid #26334d; border-radius: 12px; padding: 10px; margin-bottom: 10px; }
+    .now-playing { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; flex-wrap: wrap; }
+    .badge { background: #16a34a; color: #fff; font-size: 11px; padding: 2px 7px; border-radius: 999px; font-weight: 700; }
+    .badge-warn { background: #d97706; }
+    video { width: 100%; max-height: 350px; display: block; background: #000; border-radius: 8px; object-fit: contain; }
+    video.fill-mode { object-fit: cover; }
+    .preset-bar, .controls { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    button, input, select { padding: 8px 10px; border-radius: 8px; border: 1px solid #2b3a55; font-size: 13px; }
+    input, select { background: #0f172a; color: #f8fafc; flex: 1; min-width: 130px; }
+    button { background: #1d4ed8; color: #fff; border: none; font-weight: 600; cursor: pointer; }
+    button.preset { background: #1e293b; border: 1px solid #334155; }
+    button.preset.active-src { background: #0284c7; border-color: #38bdf8; }
+    button.dark { background: #334155; }
+    button.green { background: #059669; }
+    button.amber { background: #d97706; }
+    button.red { background: #dc2626; }
+    #status { font-size: 12px; color: #94a3b8; margin-top: 6px; }
+    .stats { font-size: 12px; color: #38bdf8; margin-bottom: 8px; font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 8px; }
+    .ch-card { background: #131c2e; border: 1px solid #26334d; border-radius: 9px; padding: 9px; cursor: pointer; }
+    .ch-card:hover, .ch-card.active { border-color: #38bdf8; background: #172554; }
+    .ch-card.seen { opacity: 0.55; }
+    .ch-card.broken { border-color: #dc2626; }
+    .ch-name { font-weight: 700; font-size: 13px; margin-bottom: 3px; word-break: break-word; }
+    .ch-meta { font-size: 11px; color: #94a3b8; }
+    .rec-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #0b1120; border: 1px solid #1e293b; border-radius: 8px; padding: 7px 9px; margin-top: 6px; font-size: 12px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="player-card">
+      <div class="now-playing">
+        <div><span class="badge" id="liveBadge">LIVE</span> <strong id="currentTitle">চ্যানেল বেছে নিন</strong></div>
+        <span id="currentCat" class="ch-meta"></span>
+      </div>
+      <video id="video" controls autoplay playsinline webkit-playsinline></video>
+      <div class="preset-bar" style="margin-top:8px;">
+        <button class="green" onclick="playNextUnseen()">পরের অদেখা চ্যানেল ➔</button>
+        <button class="amber" onclick="deepResearchCurrent()">ডিপ রিসার্চ ও রিকভারি</button>
+        <button class="red" onclick="resetSeen()">Seen রিসেট</button>
+        <button class="dark" onclick="toggleFit()">Fit / Fill</button>
+        <button class="dark" onclick="sortAZ()">A-Z সাজান</button>
+      </div>
+      <div id="status">স্ট্যাটাস: অল-ওয়ার্ল্ড চ্যানেল তালিকা লোড হচ্ছে...</div>
+    </div>
+    <div class="box">
+      <div style="font-size:13px;font-weight:800;color:#fbbf24;margin-bottom:6px;">ডিপ রিসার্চ সার্চ ও বন্ধ চ্যানেল ফিরিয়ে আনার কেন্দ্র</div>
+      <div id="researchInfo" style="font-size:12px;color:#cbd5e1;margin-bottom:8px;">কোনো চ্যানেল বন্ধ হলে "ডিপ রিসার্চ ও রিকভারি" চাপুন।</div>
+      <div class="controls" style="margin-bottom:6px;">
+        <input type="text" id="recoveryUrlInput" placeholder="নতুন .m3u8 / .mp4 লিংক পেস্ট করুন..." />
+        <button class="green" onclick="applyManualRecovery()">ফিরিয়ে আনুন</button>
+      </div>
+      <div id="candidateList"></div>
+    </div>
+
+    <div class="preset-bar">
+      <button class="preset active-src" onclick="applyHubFilter(this, 'ALL')">🌐 সব চ্যানেল</button>
+      <button class="preset" onclick="applyHubFilter(this, 'HOLLYWOOD')">🎬 Hollywood / Eng</button>
+      <button class="preset" onclick="applyHubFilter(this, 'BOLLYWOOD')">🇮🇳 Bollywood / Hindi</button>
+      <button class="preset" onclick="applyHubFilter(this, 'TOLLYWOOD')">🎭 Tollywood (Bangla/Telugu)</button>
+      <button class="preset" onclick="applyHubFilter(this, 'KOLLYWOOD')">🎞️ Kollywood (Tamil)</button>
+      <button class="preset" onclick="loadPreset(this, 'https://iptv-org.github.io/iptv/countries/in.m3u')">🇮🇳 India</button>
+      <button class="preset" onclick="loadPreset(this, 'https://iptv-org.github.io/iptv/countries/us.m3u')">🇺🇸 USA</button>
+      <button class="preset" onclick="loadPreset(this, 'https://iptv-org.github.io/iptv/countries/uk.m3u')">🇬🇧 UK</button>
+      <button class="preset" onclick="loadPreset(this, 'https://iptv-org.github.io/iptv/categories/news.m3u')">📰 News</button>
+      <button class="preset" onclick="loadPreset(this, 'https://iptv-org.github.io/iptv/categories/sports.m3u')">⚽ Sports</button>
+      <button class="preset" onclick="loadPreset(this, 'https://iptv-org.github.io/iptv/categories/music.m3u')">🎵 Music</button>
+      <button class="preset" onclick="loadPreset(this, 'https://iptv-org.github.io/iptv/categories/kids.m3u')">🧸 Kids</button>
+    </div>
+
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="হাজারো চ্যানেল বা দেশের নাম লিখুন..." oninput="resetLimitAndRender()" />
+      <select id="catFilter" onchange="resetLimitAndRender()"><option value="ALL">সব ক্যাটাগরি (All)</option></select>
+    </div>
+
+    <div id="statsBar" class="stats">মোট চ্যানেল: ০</div>
+    <div id="channelGrid" class="grid"></div>
+    <div style="margin-top:10px;text-align:center;">
+      <button class="dark" id="moreBtn" onclick="showMoreChannels()">আরও ১০০টি চ্যানেল দেখুন</button>
+    </div>
+  </div>
+  <script>
+    let allChannels = [];
+    let channels = [];
+    let hubMode = "ALL";
+    let renderLimit = 100;
+    let seenUrls = JSON.parse(localStorage.getItem("ftv_seen_urls") || "[]");
+    let brokenUrls = JSON.parse(localStorage.getItem("ftv_broken_urls") || "[]");
+    let activeIndex = -1;
+    let retryCount = 0;
+    let hls = null;
+
+    const video = document.getElementById("video");
+    const statusEl = document.getElementById("status");
+    const liveBadge = document.getElementById("liveBadge");
+
+    function saveState() {
+      localStorage.setItem("ftv_seen_urls", JSON.stringify(seenUrls.slice(-1000)));
+      localStorage.setItem("ftv_broken_urls", JSON.stringify(brokenUrls.slice(-500)));
+    }
+
+    function toggleFit() { video.classList.toggle("fill-mode"); }
+
+    function sortAZ() {
+      channels.sort((a, b) => a.name.localeCompare(b.name));
+      activeIndex = -1;
+      resetLimitAndRender();
+      statusEl.innerText = "স্ট্যাটাস: A-to-Z অনুযায়ী সাজানো হয়েছে।";
+    }
+
+    function resetSeen() {
+      seenUrls = [];
+      saveState();
+      renderChannels();
+      statusEl.innerText = "স্ট্যাটাস: Seen তালিকা রিসেট হয়েছে।";
+    }
+
+    function parseM3U(text) {
+      const lines = text.split(/\r?\n/);
+      const parsed = [];
+      let currentTitle = "", currentGroup = "General";
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) continue;
+        if (line.startsWith("#EXTINF:")) {
+          const grpMatch = line.match(/group-title="([^"]*)"/i);
+          currentGroup = grpMatch && grpMatch[1] ? grpMatch[1].split(";")[0].trim() : "General";
+          const parts = line.split(",");
+          currentTitle = parts.length > 1 ? parts[parts.length - 1].trim() : "Channel";
+        } else if (!line.startsWith("#") && /^https?:\/\//i.test(line)) {
+          parsed.push({ name: currentTitle || "Channel", cat: currentGroup || "General", url: line });
+          currentTitle = ""; currentGroup = "General";
+        }
+      }
+      return parsed;
+    }
+
+    function updateCategoryDropdown() {
+      const sel = document.getElementById("catFilter");
+      const cats = [...new Set(channels.map(c => c.cat))].sort().slice(0, 120);
+      sel.innerHTML = `<option value="ALL">সব ক্যাটাগরি (${channels.length})</option>`;
+      cats.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.innerText = c;
+        sel.appendChild(opt);
+      });
+    }
+
+    function matchesHub(ch, mode) {
+      const txt = `${ch.name} ${ch.cat} ${ch.hub || ""}`.toLowerCase();
+      if (mode === "ALL") return true;
+      if (mode === "HOLLYWOOD") return /\b(hbo|amc|fx|tnt|tbs|paramount|mgm|starz|cinemax|hollywood|movie|cinema|action|thriller|english|us|uk)\b/i.test(txt);
+      if (mode === "BOLLYWOOD") return /\b(bollywood|hindi|zeetv|sony|star plus|colors|b4u|9xm|mtv india|india)\b/i.test(txt);
+      if (mode === "TOLLYWOOD") return /\b(bangla|bengali|tollywood|telugu|star jalsha|zee bangla|etv telugu|maa|gemini)\b/i.test(txt);
+      if (mode === "KOLLYWOOD") return /\b(tamil|kollywood|sun tv|vijay|kalaignar|jaya)\b/i.test(txt);
+      return true;
+    }
+
+    function applyHubFilter(btn, mode) {
+      document.querySelectorAll(".preset").forEach(b => b.classList.remove("active-src"));
+      if (btn) btn.classList.add("active-src");
+      hubMode = mode;
+      channels = allChannels.filter(ch => matchesHub(ch, mode));
+      activeIndex = -1;
+      updateCategoryDropdown();
+      resetLimitAndRender();
+      statusEl.innerText = `স্ট্যাটাস: ${mode} ফিল্টারে ${channels.length}টি চ্যানেল দেখানো হচ্ছে।`;
+    }
+
+    async function loadPreset(btn, url) {
+      document.querySelectorAll(".preset").forEach(b => b.classList.remove("active-src"));
+      if (btn) btn.classList.add("active-src");
+      statusEl.innerText = "স্ট্যাটাস: প্লেলিস্ট লোড হচ্ছে...";
+      try {
+        const res = await fetch(url);
+        const parsed = parseM3U(await res.text());
+        channels = parsed;
+        if (!allChannels.length) allChannels = parsed;
+        activeIndex = -1;
+        updateCategoryDropdown();
+        resetLimitAndRender();
+        statusEl.innerText = `স্ট্যাটাস: ${channels.length}টি চ্যানেল লোড হয়েছে।`;
+      } catch (err) {
+        statusEl.innerText = "ত্রুটি: লোড করা যায়নি (" + err.message + ")";
+      }
+    }
+
+    function showMoreChannels() {
+      renderLimit += 100;
+      renderChannels();
+    }
+
+    function resetLimitAndRender() {
+      renderLimit = 100;
+      renderChannels();
+    }
+
+    function getFilteredList() {
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      const cat = document.getElementById("catFilter").value;
+      return channels.filter(ch => {
+        if (cat !== "ALL" && ch.cat !== cat) return false;
+        if (q && !ch.name.toLowerCase().includes(q) && !ch.cat.toLowerCase().includes(q)) return false;
+        return true;
+      });
+    }
+
+    function playNextUnseen() {
+      const list = getFilteredList();
+      const nextCh = list.find(ch => !seenUrls.includes(ch.url) && !brokenUrls.includes(ch.url));
+      if (!nextCh) {
+        statusEl.innerText = "স্ট্যাটাস: এই ফিল্টারে আর কোনো অদেখা চ্যানেল নেই — 'Seen রিসেট' চাপুন।";
+        return;
+      }
+      const realIdx = channels.indexOf(nextCh);
+      if (realIdx >= 0) playChannel(realIdx);
+    }
+
+    function deepResearchCurrent() {
+      const ch = activeIndex >= 0 ? channels[activeIndex] : null;
+      const infoEl = document.getElementById("researchInfo");
+      const candEl = document.getElementById("candidateList");
+      if (!ch) { infoEl.innerText = "আগে একটি চ্যানেল বেছে নিন।"; return; }
+      const base = ch.name.toLowerCase().replace(/\(.*?\)|\[.*?\]/g, "").replace(/[^a-z0-9\s]/g, "").trim();
+      const tokens = base.split(/\s+/).filter(t => t.length >= 3);
+      const matches = allChannels.filter(item => {
+        if (item.url === ch.url || brokenUrls.includes(item.url)) return false;
+        const ib = item.name.toLowerCase();
+        return (base && ib.includes(base)) || tokens.some(t => ib.includes(t));
+      }).slice(0, 5);
+
+      infoEl.innerHTML = `<strong>ডিপ রিসার্চ:</strong> "${ch.name}"-এর জন্য ${matches.length}টি বিকল্প স্রোত পাওয়া গেছে।`;
+      candEl.innerHTML = matches.length
+        ? matches.map(m => `<div class="rec-item"><div><b>${m.name}</b> <span style="color:#94a3b8;">(${m.cat})</span></div><button class="green" onclick="swapChannelUrl('${encodeURIComponent(m.url)}')">ফিরিয়ে আনুন</button></div>`).join("")
+        : `<div class="rec-item"><span>বিকল্প লিংক পাওয়া যায়নি। ওপরে নতুন লিংক দিন অথবা সার্চ করুন:</span><a href="https://www.google.com/search?q=${encodeURIComponent(ch.name + ' m3u8 live stream')}" target="_blank" style="color:#38bdf8;font-weight:700;">Web Search ↗</a></div>`;
+    }
+
+    function swapChannelUrl(encodedUrl) {
+      if (activeIndex < 0) return;
+      const ch = channels[activeIndex];
+      brokenUrls = brokenUrls.filter(u => u !== ch.url);
+      ch.url = decodeURIComponent(encodedUrl);
+      saveState();
+      document.getElementById("candidateList").innerHTML = "";
+      playChannel(activeIndex);
+    }
+
+    function applyManualRecovery() {
+      if (activeIndex < 0) return;
+      const inp = document.getElementById("recoveryUrlInput");
+      const newUrl = inp.value.trim();
+      if (!newUrl) return;
+      const ch = channels[activeIndex];
+      brokenUrls = brokenUrls.filter(u => u !== ch.url);
+      ch.url = newUrl;
+      saveState();
+      inp.value = "";
+      document.getElementById("candidateList").innerHTML = "";
+      playChannel(activeIndex);
+    }
+
+    function renderChannels() {
+      const filtered = getFilteredList();
+      const grid = document.getElementById("channelGrid");
+      grid.innerHTML = "";
+
+      filtered.slice(0, renderLimit).forEach(ch => {
+        const idx = channels.indexOf(ch);
+        const isSeen = seenUrls.includes(ch.url);
+        const isBroken = brokenUrls.includes(ch.url);
+        const card = document.createElement("div");
+        card.className = "ch-card" + (idx === activeIndex ? " active" : "") + (isSeen ? " seen" : "") + (isBroken ? " broken" : "");
+        card.onclick = () => playChannel(idx);
+        const tag = isBroken ? " • অফলাইন" : (isSeen ? " • Seen" : "");
+        card.innerHTML = `<div class="ch-name">${ch.name}</div><div class="ch-meta">${ch.cat}${tag}</div>`;
+        grid.appendChild(card);
+      });
+
+      const moreBtn = document.getElementById("moreBtn");
+      moreBtn.style.display = filtered.length > renderLimit ? "inline-block" : "none";
+      if (filtered.length > renderLimit) moreBtn.innerText = `আরও ১০০টি চ্যানেল দেখুন (বাকি ${filtered.length - renderLimit})`;
+
+      const unseenCount = channels.filter(c => !seenUrls.includes(c.url) && !brokenUrls.includes(c.url)).length;
+      document.getElementById("statsBar").innerText = `দেখানো হচ্ছে: ${Math.min(renderLimit, filtered.length)} / ফিল্টারে ${filtered.length}টি | মোট প্লেলিস্ট: ${channels.length} | অদেখা: ${unseenCount}`;
+    }
+
+    function playChannel(idx) {
+      const ch = channels[idx];
+      if (!ch) return;
+      activeIndex = idx;
+      retryCount = 0;
+      if (!seenUrls.includes(ch.url)) { seenUrls.push(ch.url); saveState(); }
+      renderChannels();
+
+      liveBadge.className = "badge";
+      liveBadge.innerText = "LIVE";
+      document.getElementById("currentTitle").innerText = ch.name;
+      document.getElementById("currentCat").innerText = ch.cat;
+      statusEl.innerText = "স্ট্যাটাস: সংযুক্ত হচ্ছে — " + ch.name;
+
+      if (hls) { hls.destroy(); hls = null; }
+      if (Hls.isSupported()) {
+        hls = new Hls();
+        hls.loadSource(ch.url);
+        hls.attachMedia(video);
+        hls.on(Hls.Events.MANIFEST_PARSED, () => {
+          statusEl.innerText = "স্ট্যাটাস: চলছে — " + ch.name;
+          video.play().catch(() => {});
+        });
+        hls.on(Hls.Events.ERROR, (_, data) => {
+          if (data.fatal) {
+            if (retryCount < 1) { retryCount++; if (hls) hls.startLoad(); return; }
+            if (!brokenUrls.includes(ch.url)) { brokenUrls.push(ch.url); saveState(); }
+            liveBadge.className = "badge badge-warn";
+            liveBadge.innerText = "OFFLINE";
+            statusEl.innerText = "ত্রুটি: অফলাইন — 'ডিপ রিসার্চ ও রিকভারি' চাপুন বা পরের অদেখা চ্যানেলে যান।";
+            renderChannels();
+            deepResearchCurrent();
+          }
+        });
+      } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+        video.src = ch.url;
+        video.play().catch(() => {});
+      }
+    }
+
+    async function initHub() {
+      try {
+        const r = await fetch("all_world_tv.json");
+        if (r.ok) {
+          allChannels = await r.json();
+          channels = allChannels.slice();
+          updateCategoryDropdown();
+          renderChannels();
+          statusEl.innerText = `স্ট্যাটাস: অল-ওয়ার্ল্ড প্লেলিস্ট থেকে ${allChannels.length}টি ইউনিক চ্যানেল লোড হয়েছে!`;
+          return;
+        }
+      } catch (e) {}
+      await loadPreset(null, "https://iptv-org.github.io/iptv/index.m3u");
+      allChannels = channels.slice();
+    }
+
+    initHub();
+  </script>
+<script>
+let p=new URLSearchParams(location.search),c=p.get('country')||p.get('q');
+if(c){let i=0,t=setInterval(()=>{let b=document.querySelector('input');
+if(b){b.value=c;b.dispatchEvent(new Event('input',{bubbles:true}));}
+if(++i>15)clearInterval(t);},400);}
+</script></body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>World Countries Info | অল ডিটেলস & ম্যাপ</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#0b0f19;color:#f1f5f9;padding-bottom:40px}
+header{background:#111827;padding:20px 15px;text-align:center;border-bottom:1px solid #1e293b;position:sticky;top:0;z-index:50}
+header h1{color:#38bdf8;font-size:1.4rem;margin-bottom:5px}
+.pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pill{background:#1e293b;color:#38bdf8;padding:4px 10px;border-radius:15px;font-size:.8rem}
+.bar{max-width:1100px;margin:15px auto;padding:0 15px;display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:600px){.bar{grid-template-columns:2fr 1fr 1fr}}
+input,select{width:100%;padding:11px;border-radius:8px;border:1px solid #334155;background:#131a2a;color:#fff;font-size:.95rem}
+.grid{max-width:1100px;margin:0 auto;padding:0 15px;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:15px}
+.card{background:#131a2a;border:1px solid #1e293b;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:12px;padding:12px;background:#0f172a;border-bottom:1px solid #1e293b}
+.top img{width:54px;height:36px;object-fit:cover;border-radius:5px}
+.top h2{font-size:1rem}
+.top span{font-size:.78rem;color:#38bdf8}
+.body{padding:12px;font-size:.86rem;flex-grow:1}
+.row{display:flex;justify-content:space-between;margin-bottom:6px;gap:8px}
+.lbl{color:#94a3b8}
+.val{text-align:right;font-weight:500}
+.acts{padding:10px 12px;border-top:1px solid #1e293b;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.btn{padding:8px 4px;border-radius:6px;text-align:center;font-size:.78rem;font-weight:600;text-decoration:none;border:none;cursor:pointer;color:#fff}
+.b1{background:#2563eb}.b2{background:#059669}.b3{background:#d97706}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99;padding:15px;overflow-y:auto;align-items:center;justify-content:center}
+.modal.on{display:flex}
+.box{background:#131a2a;border:1px solid #38bdf8;border-radius:14px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto;padding:18px;position:relative}
+.cls{position:absolute;top:12px;right:12px;background:#ef4444;color:#fff;border:none;width:30px;height:30px;border-radius:50%;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.88rem}
+td{padding:8px 5px;border-bottom:1px solid #1e293b}
+td:first-child{color:#94a3b8;width:38%}
+iframe{width:100%;height:220px;border:0;border-radius:8px;margin-top:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>🌍 World Countries Info Directory</h1>
+<div class="pills">
+<span class="pill" id="p1">দেশ: 0</span>
+<span class="pill" id="p2">জনসংখ্যা: 0</span>
+<span class="pill" id="p3">টিভি চ্যানেল: 0</span>
+</div>
+</header>
+<div class="bar">
+<input id="q" placeholder="🔍 দেশ, রাজধানী, মুদ্রা বা ভাষা খুঁজুন...">
+<select id="reg">
+<option value="ALL">🌐 সব মহাদেশ</option>
+<option value="Asia">Asia (এশিয়া)</option>
+<option value="Europe">Europe (ইউরোপ)</option>
+<option value="Africa">Africa (আফ্রিকা)</option>
+<option value="Americas">Americas (আমেরিকা)</option>
+<option value="Oceania">Oceania (ওশেনিয়া)</option>
+</select>
+<select id="srt">
+<option value="name">🔤 নাম (A-Z)</option>
+<option value="pop">👥 জনসংখ্যা (বেশি-কম)</option>
+<option value="area">🗺️ আয়তন (বড়-ছোট)</option>
+<option value="tv">📺 টিভি চ্যানেল (বেশি-কম)</option>
+</select>
+</div>
+<div class="grid" id="grid"></div>
+<div class="modal" id="mod"><div class="box"><button class="cls" onclick="mod.classList.remove('on')">✕</button><div id="mbody"></div></div></div>
+<script>
+let data=[];
+fetch('countries_full.json').then(r=>r.json()).then(d=>{
+data=d;
+p1.innerText='মোট দেশ: '+d.length;
+p2.innerText='জনসংখ্যা: '+(d.reduce((a,b)=>a+b.population,0)/1e9).toFixed(2)+'B';
+p3.innerText='টিভি চ্যানেল: '+d.reduce((a,b)=>a+b.tvChannels,0);
+draw();
+});
+function draw(){
+let s=q.value.toLowerCase(),r=reg.value,o=srt.value;
+let f=data.filter(c=>(r==='ALL'||c.region===r)&&(!s||c.name.toLowerCase().includes(s)||c.capital.toLowerCase().includes(s)||c.currency.toLowerCase().includes(s)||c.languages.toLowerCase().includes(s)));
+if(o==='pop')f.sort((a,b)=>b.population-a.population);
+else if(o==='area')f.sort((a,b)=>b.area-a.area);
+else if(o==='tv')f.sort((a,b)=>b.tvChannels-a.tvChannels);
+else f.sort((a,b)=>a.name.localeCompare(b.name));
+grid.innerHTML=f.map(c=>`<div class="card"><div class="top"><img src="${c.flag}" loading="lazy"><div><h2>${c.name} (${c.code})</h2><span>${c.region}</span></div></div><div class="body"><div class="row"><span class="lbl">🏛️ রাজধানী:</span><span class="val">${c.capital}</span></div><div class="row"><span class="lbl">👥 জনসংখ্যা:</span><span class="val">${c.population.toLocaleString()}</span></div><div class="row"><span class="lbl">📐 আয়তন:</span><span class="val">${c.area.toLocaleString()} km²</span></div><div class="row"><span class="lbl">💰 মুদ্রা:</span><span class="val">${c.currency}</span></div><div class="row"><span class="lbl">📺 টিভি চ্যানেল:</span><span class="val" style="color:#38bdf8">${c.tvChannels} টি</span></div></div><div class="acts"><button class="btn b1" onclick="show('${c.code}')">📋 অল ডিটেলস</button><a class="btn b2" href="${c.googleMap}" target="_blank">🗺️ ম্যাপ</a><a class="btn b3" href="https://ak3659237-star.github.io/openstream-tv/" target="_blank">📺 টিভি</a></div></div>`).join('');
+}
+function show(code){
+let c=data.find(x=>x.code===code);
+mbody.innerHTML=`<div style="display:flex;align-items:center;gap:12px"><img src="${c.flag}" style="width:65px;height:44px;border-radius:6px"><div><h2 style="color:#38bdf8">${c.name} (${c.cca3})</h2><small>${c.official}</small></div></div><table><tr><td>🏛️ রাজধানী</td><td><b>${c.capital}</b></td></tr><tr><td>🌍 অঞ্চল</td><td>${c.region} (${c.subregion})</td></tr><tr><td>👥 জনসংখ্যা</td><td><b>${c.population.toLocaleString()}</b></td></tr><tr><td>📐 আয়তন</td><td>${c.area.toLocaleString()} km²</td></tr><tr><td>💰 মুদ্রা</td><td>${c.currency}</td></tr><tr><td>🗣️ ভাষা</td><td>${c.languages}</td></tr><tr><td>📞 ফোন কোড</td><td>${c.phone}</td></tr><tr><td>🌐 ডোমেইন</td><td>${c.tld}</td></tr><tr><td>🕒 টাইমজোন</td><td>${c.timezones.join(', ')}</td></tr><tr><td>🚧 সীমান্ত</td><td>${c.borders}</td></tr><tr><td>🏳️ স্বাধীনতা</td><td>${c.independent} (UN: ${c.unMember})</td></tr><tr><td>📺 ফ্রি টিভি</td><td><b>${c.tvChannels} টি চ্যানেল</b></td></tr></table><iframe src="https://maps.google.com/maps?q=${encodeURIComponent(c.name)}&z=4&output=embed"></iframe>`;
+mod.classList.add('on');
+}
+q.oninput=reg.onchange=srt.onchange=draw;
+</script>
+</body>
+</html>

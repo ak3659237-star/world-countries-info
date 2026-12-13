@@ -21,7 +21,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/af.png",
     "googleMap": "https://www.google.com/maps/search/Afghanistan",
-    "tvChannels": 0
+    "tvChannels": 48
   },
   {
     "code": "AL",
@@ -45,7 +45,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/al.png",
     "googleMap": "https://www.google.com/maps/search/Albania",
-    "tvChannels": 0
+    "tvChannels": 139
   },
   {
     "code": "DZ",
@@ -69,7 +69,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/dz.png",
     "googleMap": "https://www.google.com/maps/search/Algeria",
-    "tvChannels": 0
+    "tvChannels": 47
   },
   {
     "code": "AS",
@@ -93,7 +93,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/as.png",
     "googleMap": "https://www.google.com/maps/search/American%20Samoa",
-    "tvChannels": 0
+    "tvChannels": 7
   },
   {
     "code": "AD",
@@ -117,7 +117,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/ad.png",
     "googleMap": "https://www.google.com/maps/search/Andorra",
-    "tvChannels": 0
+    "tvChannels": 2
   },
   {
     "code": "AO",
@@ -141,7 +141,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/ao.png",
     "googleMap": "https://www.google.com/maps/search/Angola",
-    "tvChannels": 0
+    "tvChannels": 55
   },
   {
     "code": "AI",
@@ -165,7 +165,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/ai.png",
     "googleMap": "https://www.google.com/maps/search/Anguilla",
-    "tvChannels": 0
+    "tvChannels": 3
   },
   {
     "code": "AQ",
@@ -213,7 +213,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/ag.png",
     "googleMap": "https://www.google.com/maps/search/Antigua%20and%20Barbuda",
-    "tvChannels": 0
+    "tvChannels": 4
   },
   {
     "code": "AR",
@@ -237,7 +237,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/ar.png",
     "googleMap": "https://www.google.com/maps/search/Argentina",
-    "tvChannels": 0
+    "tvChannels": 500
   },
   {
     "code": "AM",
@@ -261,7 +261,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/am.png",
     "googleMap": "https://www.google.com/maps/search/Armenia",
-    "tvChannels": 0
+    "tvChannels": 59
   },
   {
     "code": "AW",
@@ -285,7 +285,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/aw.png",
     "googleMap": "https://www.google.com/maps/search/Aruba",
-    "tvChannels": 0
+    "tvChannels": 17
   },
   {
     "code": "AU",
@@ -309,7 +309,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/au.png",
     "googleMap": "https://www.google.com/maps/search/Australia",
-    "tvChannels": 0
+    "tvChannels": 203
   },
   {
     "code": "AT",
@@ -333,7 +333,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/at.png",
     "googleMap": "https://www.google.com/maps/search/Austria",
-    "tvChannels": 0
+    "tvChannels": 124
   },
   {
     "code": "AZ",
@@ -357,7 +357,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/az.png",
     "googleMap": "https://www.google.com/maps/search/Azerbaijan",
-    "tvChannels": 0
+    "tvChannels": 43
   },
   {
     "code": "BS",
@@ -381,7 +381,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/bs.png",
     "googleMap": "https://www.google.com/maps/search/Bahamas",
-    "tvChannels": 0
+    "tvChannels": 15
   },
   {
     "code": "BH",
@@ -405,7 +405,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/bh.png",
     "googleMap": "https://www.google.com/maps/search/Bahrain",
-    "tvChannels": 0
+    "tvChannels": 6
   },
   {
     "code": "BD",
@@ -429,7 +429,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/bd.png",
     "googleMap": "https://www.google.com/maps/search/Bangladesh",
-    "tvChannels": 0
+    "tvChannels": 81
   },
   {
     "code": "BB",
@@ -453,7 +453,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/bb.png",
     "googleMap": "https://www.google.com/maps/search/Barbados",
-    "tvChannels": 0
+    "tvChannels": 14
   },
   {
     "code": "BY",
@@ -477,7 +477,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/by.png",
     "googleMap": "https://www.google.com/maps/search/Belarus",
-    "tvChannels": 0
+    "tvChannels": 43
   },
   {
     "code": "BE",
@@ -501,7 +501,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/be.png",
     "googleMap": "https://www.google.com/maps/search/Belgium",
-    "tvChannels": 0
+    "tvChannels": 136
   },
   {
     "code": "BZ",
@@ -525,7 +525,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/bz.png",
     "googleMap": "https://www.google.com/maps/search/Belize",
-    "tvChannels": 0
+    "tvChannels": 22
   },
   {
     "code": "BJ",
@@ -549,7 +549,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/bj.png",
     "googleMap": "https://www.google.com/maps/search/Benin",
-    "tvChannels": 0
+    "tvChannels": 71
   },
   {
     "code": "BM",
@@ -573,7 +573,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/bm.png",
     "googleMap": "https://www.google.com/maps/search/Bermuda",
-    "tvChannels": 0
+    "tvChannels": 7
   },
   {
     "code": "BT",
@@ -597,7 +597,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/bt.png",
     "googleMap": "https://www.google.com/maps/search/Bhutan",
-    "tvChannels": 0
+    "tvChannels": 3
   },
   {
     "code": "BO",
@@ -621,7 +621,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/bo.png",
     "googleMap": "https://www.google.com/maps/search/Bolivia",
-    "tvChannels": 0
+    "tvChannels": 249
   },
   {
     "code": "BA",
@@ -645,7 +645,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/ba.png",
     "googleMap": "https://www.google.com/maps/search/Bosnia%20and%20Herzegovina",
-    "tvChannels": 0
+    "tvChannels": 111
   },
   {
     "code": "BW",
@@ -669,7 +669,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/bw.png",
     "googleMap": "https://www.google.com/maps/search/Botswana",
-    "tvChannels": 0
+    "tvChannels": 10
   },
   {
     "code": "BV",
@@ -717,7 +717,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/br.png",
     "googleMap": "https://www.google.com/maps/search/Brazil",
-    "tvChannels": 0
+    "tvChannels": 831
   },
   {
     "code": "IO",
@@ -765,7 +765,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/vg.png",
     "googleMap": "https://www.google.com/maps/search/British%20Virgin%20Islands",
-    "tvChannels": 0
+    "tvChannels": 4
   },
   {
     "code": "BN",
@@ -789,7 +789,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/bn.png",
     "googleMap": "https://www.google.com/maps/search/Brunei",
-    "tvChannels": 0
+    "tvChannels": 4
   },
   {
     "code": "BG",
@@ -813,7 +813,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/bg.png",
     "googleMap": "https://www.google.com/maps/search/Bulgaria",
-    "tvChannels": 0
+    "tvChannels": 157
   },
   {
     "code": "BF",
@@ -837,7 +837,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/bf.png",
     "googleMap": "https://www.google.com/maps/search/Burkina%20Faso",
-    "tvChannels": 0
+    "tvChannels": 38
   },
   {
     "code": "BI",
@@ -861,7 +861,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/bi.png",
     "googleMap": "https://www.google.com/maps/search/Burundi",
-    "tvChannels": 0
+    "tvChannels": 16
   },
   {
     "code": "KH",
@@ -885,7 +885,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/kh.png",
     "googleMap": "https://www.google.com/maps/search/Cambodia",
-    "tvChannels": 0
+    "tvChannels": 46
   },
   {
     "code": "CM",
@@ -909,7 +909,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/cm.png",
     "googleMap": "https://www.google.com/maps/search/Cameroon",
-    "tvChannels": 0
+    "tvChannels": 120
   },
   {
     "code": "CA",
@@ -933,7 +933,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/ca.png",
     "googleMap": "https://www.google.com/maps/search/Canada",
-    "tvChannels": 0
+    "tvChannels": 673
   },
   {
     "code": "CV",
@@ -957,7 +957,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/cv.png",
     "googleMap": "https://www.google.com/maps/search/Cape%20Verde",
-    "tvChannels": 0
+    "tvChannels": 11
   },
   {
     "code": "BQ",
@@ -981,7 +981,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/bq.png",
     "googleMap": "https://www.google.com/maps/search/Caribbean%20Netherlands",
-    "tvChannels": 0
+    "tvChannels": 9
   },
   {
     "code": "KY",
@@ -1005,7 +1005,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/ky.png",
     "googleMap": "https://www.google.com/maps/search/Cayman%20Islands",
-    "tvChannels": 0
+    "tvChannels": 6
   },
   {
     "code": "CF",
@@ -1029,7 +1029,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/cf.png",
     "googleMap": "https://www.google.com/maps/search/Central%20African%20Republic",
-    "tvChannels": 0
+    "tvChannels": 3
   },
   {
     "code": "TD",
@@ -1053,7 +1053,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/td.png",
     "googleMap": "https://www.google.com/maps/search/Chad",
-    "tvChannels": 0
+    "tvChannels": 11
   },
   {
     "code": "CL",
@@ -1077,7 +1077,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/cl.png",
     "googleMap": "https://www.google.com/maps/search/Chile",
-    "tvChannels": 0
+    "tvChannels": 503
   },
   {
     "code": "CN",
@@ -1101,7 +1101,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/cn.png",
     "googleMap": "https://www.google.com/maps/search/China",
-    "tvChannels": 0
+    "tvChannels": 752
   },
   {
     "code": "CX",
@@ -1173,7 +1173,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/co.png",
     "googleMap": "https://www.google.com/maps/search/Colombia",
-    "tvChannels": 0
+    "tvChannels": 510
   },
   {
     "code": "KM",
@@ -1197,7 +1197,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/km.png",
     "googleMap": "https://www.google.com/maps/search/Comoros",
-    "tvChannels": 0
+    "tvChannels": 2
   },
   {
     "code": "CG",
@@ -1221,7 +1221,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/cg.png",
     "googleMap": "https://www.google.com/maps/search/Congo",
-    "tvChannels": 0
+    "tvChannels": 25
   },
   {
     "code": "CK",
@@ -1245,7 +1245,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/ck.png",
     "googleMap": "https://www.google.com/maps/search/Cook%20Islands",
-    "tvChannels": 0
+    "tvChannels": 5
   },
   {
     "code": "CR",
@@ -1269,7 +1269,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/cr.png",
     "googleMap": "https://www.google.com/maps/search/Costa%20Rica",
-    "tvChannels": 0
+    "tvChannels": 128
   },
   {
     "code": "HR",
@@ -1293,7 +1293,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/hr.png",
     "googleMap": "https://www.google.com/maps/search/Croatia",
-    "tvChannels": 0
+    "tvChannels": 94
   },
   {
     "code": "CU",
@@ -1317,7 +1317,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/cu.png",
     "googleMap": "https://www.google.com/maps/search/Cuba",
-    "tvChannels": 0
+    "tvChannels": 43
   },
   {
     "code": "CW",
@@ -1341,7 +1341,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/cw.png",
     "googleMap": "https://www.google.com/maps/search/Cura%C3%A7ao",
-    "tvChannels": 0
+    "tvChannels": 7
   },
   {
     "code": "CY",
@@ -1365,7 +1365,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/cy.png",
     "googleMap": "https://www.google.com/maps/search/Cyprus",
-    "tvChannels": 0
+    "tvChannels": 80
   },
   {
     "code": "CZ",
@@ -1389,7 +1389,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/cz.png",
     "googleMap": "https://www.google.com/maps/search/Czechia",
-    "tvChannels": 0
+    "tvChannels": 172
   },
   {
     "code": "CD",
@@ -1413,7 +1413,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/cd.png",
     "googleMap": "https://www.google.com/maps/search/DR%20Congo",
-    "tvChannels": 0
+    "tvChannels": 186
   },
   {
     "code": "DK",
@@ -1437,7 +1437,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/dk.png",
     "googleMap": "https://www.google.com/maps/search/Denmark",
-    "tvChannels": 0
+    "tvChannels": 83
   },
   {
     "code": "DJ",
@@ -1461,7 +1461,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/dj.png",
     "googleMap": "https://www.google.com/maps/search/Djibouti",
-    "tvChannels": 0
+    "tvChannels": 8
   },
   {
     "code": "DM",
@@ -1485,7 +1485,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/dm.png",
     "googleMap": "https://www.google.com/maps/search/Dominica",
-    "tvChannels": 0
+    "tvChannels": 4
   },
   {
     "code": "DO",
@@ -1509,7 +1509,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/do.png",
     "googleMap": "https://www.google.com/maps/search/Dominican%20Republic",
-    "tvChannels": 0
+    "tvChannels": 349
   },
   {
     "code": "EC",
@@ -1533,7 +1533,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/ec.png",
     "googleMap": "https://www.google.com/maps/search/Ecuador",
-    "tvChannels": 0
+    "tvChannels": 220
   },
   {
     "code": "EG",
@@ -1557,7 +1557,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/eg.png",
     "googleMap": "https://www.google.com/maps/search/Egypt",
-    "tvChannels": 0
+    "tvChannels": 117
   },
   {
     "code": "SV",
@@ -1581,7 +1581,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/sv.png",
     "googleMap": "https://www.google.com/maps/search/El%20Salvador",
-    "tvChannels": 0
+    "tvChannels": 87
   },
   {
     "code": "GQ",
@@ -1605,7 +1605,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/gq.png",
     "googleMap": "https://www.google.com/maps/search/Equatorial%20Guinea",
-    "tvChannels": 0
+    "tvChannels": 10
   },
   {
     "code": "ER",
@@ -1629,7 +1629,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/er.png",
     "googleMap": "https://www.google.com/maps/search/Eritrea",
-    "tvChannels": 0
+    "tvChannels": 2
   },
   {
     "code": "EE",
@@ -1653,7 +1653,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/ee.png",
     "googleMap": "https://www.google.com/maps/search/Estonia",
-    "tvChannels": 0
+    "tvChannels": 75
   },
   {
     "code": "SZ",
@@ -1677,7 +1677,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/sz.png",
     "googleMap": "https://www.google.com/maps/search/Eswatini",
-    "tvChannels": 0
+    "tvChannels": 3
   },
   {
     "code": "ET",
@@ -1701,7 +1701,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/et.png",
     "googleMap": "https://www.google.com/maps/search/Ethiopia",
-    "tvChannels": 0
+    "tvChannels": 117
   },
   {
     "code": "FK",
@@ -1725,7 +1725,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/fk.png",
     "googleMap": "https://www.google.com/maps/search/Falkland%20Islands",
-    "tvChannels": 0
+    "tvChannels": 1
   },
   {
     "code": "FO",
@@ -1749,7 +1749,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/fo.png",
     "googleMap": "https://www.google.com/maps/search/Faroe%20Islands",
-    "tvChannels": 0
+    "tvChannels": 5
   },
   {
     "code": "FJ",
@@ -1773,7 +1773,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/fj.png",
     "googleMap": "https://www.google.com/maps/search/Fiji",
-    "tvChannels": 0
+    "tvChannels": 9
   },
   {
     "code": "FI",
@@ -1797,7 +1797,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/fi.png",
     "googleMap": "https://www.google.com/maps/search/Finland",
-    "tvChannels": 0
+    "tvChannels": 103
   },
   {
     "code": "FR",
@@ -1821,7 +1821,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/fr.png",
     "googleMap": "https://www.google.com/maps/search/France",
-    "tvChannels": 0
+    "tvChannels": 638
   },
   {
     "code": "GF",
@@ -1845,7 +1845,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/gf.png",
     "googleMap": "https://www.google.com/maps/search/French%20Guiana",
-    "tvChannels": 0
+    "tvChannels": 5
   },
   {
     "code": "PF",
@@ -1869,7 +1869,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/pf.png",
     "googleMap": "https://www.google.com/maps/search/French%20Polynesia",
-    "tvChannels": 0
+    "tvChannels": 4
   },
   {
     "code": "TF",
@@ -1917,7 +1917,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/ga.png",
     "googleMap": "https://www.google.com/maps/search/Gabon",
-    "tvChannels": 0
+    "tvChannels": 19
   },
   {
     "code": "GM",
@@ -1941,7 +1941,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/gm.png",
     "googleMap": "https://www.google.com/maps/search/Gambia",
-    "tvChannels": 0
+    "tvChannels": 7
   },
   {
     "code": "GE",
@@ -1965,7 +1965,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/ge.png",
     "googleMap": "https://www.google.com/maps/search/Georgia",
-    "tvChannels": 0
+    "tvChannels": 95
   },
   {
     "code": "DE",
@@ -1989,7 +1989,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/de.png",
     "googleMap": "https://www.google.com/maps/search/Germany",
-    "tvChannels": 0
+    "tvChannels": 705
   },
   {
     "code": "GH",
@@ -2013,7 +2013,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/gh.png",
     "googleMap": "https://www.google.com/maps/search/Ghana",
-    "tvChannels": 0
+    "tvChannels": 220
   },
   {
     "code": "GI",
@@ -2037,7 +2037,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/gi.png",
     "googleMap": "https://www.google.com/maps/search/Gibraltar",
-    "tvChannels": 0
+    "tvChannels": 2
   },
   {
     "code": "GR",
@@ -2061,7 +2061,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/gr.png",
     "googleMap": "https://www.google.com/maps/search/Greece",
-    "tvChannels": 0
+    "tvChannels": 244
   },
   {
     "code": "GL",
@@ -2085,7 +2085,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/gl.png",
     "googleMap": "https://www.google.com/maps/search/Greenland",
-    "tvChannels": 0
+    "tvChannels": 5
   },
   {
     "code": "GD",
@@ -2109,7 +2109,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/gd.png",
     "googleMap": "https://www.google.com/maps/search/Grenada",
-    "tvChannels": 0
+    "tvChannels": 10
   },
   {
     "code": "GP",
@@ -2133,7 +2133,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/gp.png",
     "googleMap": "https://www.google.com/maps/search/Guadeloupe",
-    "tvChannels": 0
+    "tvChannels": 13
   },
   {
     "code": "GU",
@@ -2157,7 +2157,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/gu.png",
     "googleMap": "https://www.google.com/maps/search/Guam",
-    "tvChannels": 0
+    "tvChannels": 12
   },
   {
     "code": "GT",
@@ -2181,7 +2181,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/gt.png",
     "googleMap": "https://www.google.com/maps/search/Guatemala",
-    "tvChannels": 0
+    "tvChannels": 162
   },
   {
     "code": "GG",
@@ -2229,7 +2229,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/gn.png",
     "googleMap": "https://www.google.com/maps/search/Guinea",
-    "tvChannels": 0
+    "tvChannels": 40
   },
   {
     "code": "GW",
@@ -2253,7 +2253,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/gw.png",
     "googleMap": "https://www.google.com/maps/search/Guinea-Bissau",
-    "tvChannels": 0
+    "tvChannels": 2
   },
   {
     "code": "GY",
@@ -2277,7 +2277,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/gy.png",
     "googleMap": "https://www.google.com/maps/search/Guyana",
-    "tvChannels": 0
+    "tvChannels": 35
   },
   {
     "code": "HT",
@@ -2301,7 +2301,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/ht.png",
     "googleMap": "https://www.google.com/maps/search/Haiti",
-    "tvChannels": 0
+    "tvChannels": 54
   },
   {
     "code": "HM",
@@ -2349,7 +2349,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/hn.png",
     "googleMap": "https://www.google.com/maps/search/Honduras",
-    "tvChannels": 0
+    "tvChannels": 158
   },
   {
     "code": "HK",
@@ -2373,7 +2373,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/hk.png",
     "googleMap": "https://www.google.com/maps/search/Hong%20Kong",
-    "tvChannels": 0
+    "tvChannels": 147
   },
   {
     "code": "HU",
@@ -2397,7 +2397,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/hu.png",
     "googleMap": "https://www.google.com/maps/search/Hungary",
-    "tvChannels": 0
+    "tvChannels": 204
   },
   {
     "code": "IS",
@@ -2421,7 +2421,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/is.png",
     "googleMap": "https://www.google.com/maps/search/Iceland",
-    "tvChannels": 0
+    "tvChannels": 26
   },
   {
     "code": "IN",
@@ -2445,7 +2445,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/in.png",
     "googleMap": "https://www.google.com/maps/search/India",
-    "tvChannels": 0
+    "tvChannels": 1708
   },
   {
     "code": "ID",
@@ -2469,7 +2469,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/id.png",
     "googleMap": "https://www.google.com/maps/search/Indonesia",
-    "tvChannels": 0
+    "tvChannels": 397
   },
   {
     "code": "IR",
@@ -2493,7 +2493,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/ir.png",
     "googleMap": "https://www.google.com/maps/search/Iran",
-    "tvChannels": 0
+    "tvChannels": 198
   },
   {
     "code": "IQ",
@@ -2517,7 +2517,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/iq.png",
     "googleMap": "https://www.google.com/maps/search/Iraq",
-    "tvChannels": 0
+    "tvChannels": 140
   },
   {
     "code": "IE",
@@ -2541,7 +2541,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/ie.png",
     "googleMap": "https://www.google.com/maps/search/Ireland",
-    "tvChannels": 0
+    "tvChannels": 87
   },
   {
     "code": "IM",
@@ -2589,7 +2589,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/il.png",
     "googleMap": "https://www.google.com/maps/search/Israel",
-    "tvChannels": 0
+    "tvChannels": 146
   },
   {
     "code": "IT",
@@ -2613,7 +2613,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/it.png",
     "googleMap": "https://www.google.com/maps/search/Italy",
-    "tvChannels": 0
+    "tvChannels": 660
   },
   {
     "code": "CI",
@@ -2637,7 +2637,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/ci.png",
     "googleMap": "https://www.google.com/maps/search/Ivory%20Coast",
-    "tvChannels": 0
+    "tvChannels": 69
   },
   {
     "code": "JM",
@@ -2661,7 +2661,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/jm.png",
     "googleMap": "https://www.google.com/maps/search/Jamaica",
-    "tvChannels": 0
+    "tvChannels": 38
   },
   {
     "code": "JP",
@@ -2685,7 +2685,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/jp.png",
     "googleMap": "https://www.google.com/maps/search/Japan",
-    "tvChannels": 0
+    "tvChannels": 299
   },
   {
     "code": "JE",
@@ -2733,7 +2733,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/jo.png",
     "googleMap": "https://www.google.com/maps/search/Jordan",
-    "tvChannels": 0
+    "tvChannels": 62
   },
   {
     "code": "KZ",
@@ -2757,7 +2757,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/kz.png",
     "googleMap": "https://www.google.com/maps/search/Kazakhstan",
-    "tvChannels": 0
+    "tvChannels": 103
   },
   {
     "code": "KE",
@@ -2781,7 +2781,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/ke.png",
     "googleMap": "https://www.google.com/maps/search/Kenya",
-    "tvChannels": 0
+    "tvChannels": 161
   },
   {
     "code": "KI",
@@ -2805,7 +2805,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/ki.png",
     "googleMap": "https://www.google.com/maps/search/Kiribati",
-    "tvChannels": 0
+    "tvChannels": 2
   },
   {
     "code": "XK",
@@ -2829,7 +2829,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/xk.png",
     "googleMap": "https://www.google.com/maps/search/Kosovo",
-    "tvChannels": 0
+    "tvChannels": 72
   },
   {
     "code": "KW",
@@ -2853,7 +2853,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/kw.png",
     "googleMap": "https://www.google.com/maps/search/Kuwait",
-    "tvChannels": 0
+    "tvChannels": 26
   },
   {
     "code": "KG",
@@ -2877,7 +2877,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/kg.png",
     "googleMap": "https://www.google.com/maps/search/Kyrgyzstan",
-    "tvChannels": 0
+    "tvChannels": 33
   },
   {
     "code": "LA",
@@ -2901,7 +2901,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/la.png",
     "googleMap": "https://www.google.com/maps/search/Laos",
-    "tvChannels": 0
+    "tvChannels": 26
   },
   {
     "code": "LV",
@@ -2925,7 +2925,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/lv.png",
     "googleMap": "https://www.google.com/maps/search/Latvia",
-    "tvChannels": 0
+    "tvChannels": 43
   },
   {
     "code": "LB",
@@ -2949,7 +2949,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/lb.png",
     "googleMap": "https://www.google.com/maps/search/Lebanon",
-    "tvChannels": 0
+    "tvChannels": 49
   },
   {
     "code": "LS",
@@ -2973,7 +2973,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/ls.png",
     "googleMap": "https://www.google.com/maps/search/Lesotho",
-    "tvChannels": 0
+    "tvChannels": 1
   },
   {
     "code": "LR",
@@ -2997,7 +2997,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/lr.png",
     "googleMap": "https://www.google.com/maps/search/Liberia",
-    "tvChannels": 0
+    "tvChannels": 20
   },
   {
     "code": "LY",
@@ -3021,7 +3021,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/ly.png",
     "googleMap": "https://www.google.com/maps/search/Libya",
-    "tvChannels": 0
+    "tvChannels": 26
   },
   {
     "code": "LI",
@@ -3045,7 +3045,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/li.png",
     "googleMap": "https://www.google.com/maps/search/Liechtenstein",
-    "tvChannels": 0
+    "tvChannels": 5
   },
   {
     "code": "LT",
@@ -3069,7 +3069,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/lt.png",
     "googleMap": "https://www.google.com/maps/search/Lithuania",
-    "tvChannels": 0
+    "tvChannels": 51
   },
   {
     "code": "LU",
@@ -3093,7 +3093,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/lu.png",
     "googleMap": "https://www.google.com/maps/search/Luxembourg",
-    "tvChannels": 0
+    "tvChannels": 26
   },
   {
     "code": "MO",
@@ -3117,7 +3117,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/mo.png",
     "googleMap": "https://www.google.com/maps/search/Macau",
-    "tvChannels": 0
+    "tvChannels": 15
   },
   {
     "code": "MG",
@@ -3141,7 +3141,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/mg.png",
     "googleMap": "https://www.google.com/maps/search/Madagascar",
-    "tvChannels": 0
+    "tvChannels": 50
   },
   {
     "code": "MW",
@@ -3165,7 +3165,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/mw.png",
     "googleMap": "https://www.google.com/maps/search/Malawi",
-    "tvChannels": 0
+    "tvChannels": 19
   },
   {
     "code": "MY",
@@ -3189,7 +3189,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/my.png",
     "googleMap": "https://www.google.com/maps/search/Malaysia",
-    "tvChannels": 0
+    "tvChannels": 122
   },
   {
     "code": "MV",
@@ -3213,7 +3213,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/mv.png",
     "googleMap": "https://www.google.com/maps/search/Maldives",
-    "tvChannels": 0
+    "tvChannels": 25
   },
   {
     "code": "ML",
@@ -3237,7 +3237,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/ml.png",
     "googleMap": "https://www.google.com/maps/search/Mali",
-    "tvChannels": 0
+    "tvChannels": 48
   },
   {
     "code": "MT",
@@ -3261,7 +3261,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/mt.png",
     "googleMap": "https://www.google.com/maps/search/Malta",
-    "tvChannels": 0
+    "tvChannels": 24
   },
   {
     "code": "MH",
@@ -3309,7 +3309,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/mq.png",
     "googleMap": "https://www.google.com/maps/search/Martinique",
-    "tvChannels": 0
+    "tvChannels": 15
   },
   {
     "code": "MR",
@@ -3333,7 +3333,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/mr.png",
     "googleMap": "https://www.google.com/maps/search/Mauritania",
-    "tvChannels": 0
+    "tvChannels": 16
   },
   {
     "code": "MU",
@@ -3357,7 +3357,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/mu.png",
     "googleMap": "https://www.google.com/maps/search/Mauritius",
-    "tvChannels": 0
+    "tvChannels": 16
   },
   {
     "code": "YT",
@@ -3381,7 +3381,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/yt.png",
     "googleMap": "https://www.google.com/maps/search/Mayotte",
-    "tvChannels": 0
+    "tvChannels": 6
   },
   {
     "code": "MX",
@@ -3405,7 +3405,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/mx.png",
     "googleMap": "https://www.google.com/maps/search/Mexico",
-    "tvChannels": 0
+    "tvChannels": 523
   },
   {
     "code": "FM",
@@ -3429,7 +3429,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/fm.png",
     "googleMap": "https://www.google.com/maps/search/Micronesia",
-    "tvChannels": 0
+    "tvChannels": 2
   },
   {
     "code": "MD",
@@ -3453,7 +3453,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/md.png",
     "googleMap": "https://www.google.com/maps/search/Moldova",
-    "tvChannels": 0
+    "tvChannels": 68
   },
   {
     "code": "MC",
@@ -3477,7 +3477,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/mc.png",
     "googleMap": "https://www.google.com/maps/search/Monaco",
-    "tvChannels": 0
+    "tvChannels": 5
   },
   {
     "code": "MN",
@@ -3501,7 +3501,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/mn.png",
     "googleMap": "https://www.google.com/maps/search/Mongolia",
-    "tvChannels": 0
+    "tvChannels": 135
   },
   {
     "code": "ME",
@@ -3525,7 +3525,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/me.png",
     "googleMap": "https://www.google.com/maps/search/Montenegro",
-    "tvChannels": 0
+    "tvChannels": 32
   },
   {
     "code": "MS",
@@ -3549,7 +3549,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/ms.png",
     "googleMap": "https://www.google.com/maps/search/Montserrat",
-    "tvChannels": 0
+    "tvChannels": 1
   },
   {
     "code": "MA",
@@ -3573,7 +3573,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/ma.png",
     "googleMap": "https://www.google.com/maps/search/Morocco",
-    "tvChannels": 0
+    "tvChannels": 30
   },
   {
     "code": "MZ",
@@ -3597,7 +3597,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/mz.png",
     "googleMap": "https://www.google.com/maps/search/Mozambique",
-    "tvChannels": 0
+    "tvChannels": 53
   },
   {
     "code": "MM",
@@ -3621,7 +3621,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/mm.png",
     "googleMap": "https://www.google.com/maps/search/Myanmar",
-    "tvChannels": 0
+    "tvChannels": 67
   },
   {
     "code": "NA",
@@ -3645,7 +3645,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/na.png",
     "googleMap": "https://www.google.com/maps/search/Namibia",
-    "tvChannels": 0
+    "tvChannels": 13
   },
   {
     "code": "NR",
@@ -3669,7 +3669,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/nr.png",
     "googleMap": "https://www.google.com/maps/search/Nauru",
-    "tvChannels": 0
+    "tvChannels": 1
   },
   {
     "code": "NP",
@@ -3693,7 +3693,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/np.png",
     "googleMap": "https://www.google.com/maps/search/Nepal",
-    "tvChannels": 0
+    "tvChannels": 118
   },
   {
     "code": "NL",
@@ -3717,7 +3717,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/nl.png",
     "googleMap": "https://www.google.com/maps/search/Netherlands",
-    "tvChannels": 0
+    "tvChannels": 382
   },
   {
     "code": "NC",
@@ -3741,7 +3741,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/nc.png",
     "googleMap": "https://www.google.com/maps/search/New%20Caledonia",
-    "tvChannels": 0
+    "tvChannels": 4
   },
   {
     "code": "NZ",
@@ -3765,7 +3765,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/nz.png",
     "googleMap": "https://www.google.com/maps/search/New%20Zealand",
-    "tvChannels": 0
+    "tvChannels": 80
   },
   {
     "code": "NI",
@@ -3789,7 +3789,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/ni.png",
     "googleMap": "https://www.google.com/maps/search/Nicaragua",
-    "tvChannels": 0
+    "tvChannels": 117
   },
   {
     "code": "NE",
@@ -3813,7 +3813,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/ne.png",
     "googleMap": "https://www.google.com/maps/search/Niger",
-    "tvChannels": 0
+    "tvChannels": 19
   },
   {
     "code": "NG",
@@ -3837,7 +3837,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/ng.png",
     "googleMap": "https://www.google.com/maps/search/Nigeria",
-    "tvChannels": 0
+    "tvChannels": 303
   },
   {
     "code": "NU",
@@ -3861,7 +3861,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/nu.png",
     "googleMap": "https://www.google.com/maps/search/Niue",
-    "tvChannels": 0
+    "tvChannels": 1
   },
   {
     "code": "NF",
@@ -3909,7 +3909,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/kp.png",
     "googleMap": "https://www.google.com/maps/search/North%20Korea",
-    "tvChannels": 0
+    "tvChannels": 5
   },
   {
     "code": "MK",
@@ -3933,7 +3933,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/mk.png",
     "googleMap": "https://www.google.com/maps/search/North%20Macedonia",
-    "tvChannels": 0
+    "tvChannels": 69
   },
   {
     "code": "MP",
@@ -3957,7 +3957,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/mp.png",
     "googleMap": "https://www.google.com/maps/search/Northern%20Mariana%20Islands",
-    "tvChannels": 0
+    "tvChannels": 3
   },
   {
     "code": "NO",
@@ -3981,7 +3981,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/no.png",
     "googleMap": "https://www.google.com/maps/search/Norway",
-    "tvChannels": 0
+    "tvChannels": 95
   },
   {
     "code": "OM",
@@ -4005,7 +4005,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/om.png",
     "googleMap": "https://www.google.com/maps/search/Oman",
-    "tvChannels": 0
+    "tvChannels": 6
   },
   {
     "code": "PK",
@@ -4029,7 +4029,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/pk.png",
     "googleMap": "https://www.google.com/maps/search/Pakistan",
-    "tvChannels": 0
+    "tvChannels": 206
   },
   {
     "code": "PW",
@@ -4053,7 +4053,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/pw.png",
     "googleMap": "https://www.google.com/maps/search/Palau",
-    "tvChannels": 0
+    "tvChannels": 3
   },
   {
     "code": "PS",
@@ -4077,7 +4077,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/ps.png",
     "googleMap": "https://www.google.com/maps/search/Palestine",
-    "tvChannels": 0
+    "tvChannels": 42
   },
   {
     "code": "PA",
@@ -4101,7 +4101,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/pa.png",
     "googleMap": "https://www.google.com/maps/search/Panama",
-    "tvChannels": 0
+    "tvChannels": 62
   },
   {
     "code": "PG",
@@ -4125,7 +4125,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/pg.png",
     "googleMap": "https://www.google.com/maps/search/Papua%20New%20Guinea",
-    "tvChannels": 0
+    "tvChannels": 12
   },
   {
     "code": "PY",
@@ -4149,7 +4149,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/py.png",
     "googleMap": "https://www.google.com/maps/search/Paraguay",
-    "tvChannels": 0
+    "tvChannels": 167
   },
   {
     "code": "PE",
@@ -4173,7 +4173,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/pe.png",
     "googleMap": "https://www.google.com/maps/search/Peru",
-    "tvChannels": 0
+    "tvChannels": 428
   },
   {
     "code": "PH",
@@ -4197,7 +4197,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/ph.png",
     "googleMap": "https://www.google.com/maps/search/Philippines",
-    "tvChannels": 0
+    "tvChannels": 149
   },
   {
     "code": "PN",
@@ -4245,7 +4245,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/pl.png",
     "googleMap": "https://www.google.com/maps/search/Poland",
-    "tvChannels": 0
+    "tvChannels": 374
   },
   {
     "code": "PT",
@@ -4269,7 +4269,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/pt.png",
     "googleMap": "https://www.google.com/maps/search/Portugal",
-    "tvChannels": 0
+    "tvChannels": 152
   },
   {
     "code": "PR",
@@ -4293,7 +4293,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/pr.png",
     "googleMap": "https://www.google.com/maps/search/Puerto%20Rico",
-    "tvChannels": 0
+    "tvChannels": 64
   },
   {
     "code": "QA",
@@ -4317,7 +4317,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/qa.png",
     "googleMap": "https://www.google.com/maps/search/Qatar",
-    "tvChannels": 0
+    "tvChannels": 87
   },
   {
     "code": "RO",
@@ -4341,7 +4341,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/ro.png",
     "googleMap": "https://www.google.com/maps/search/Romania",
-    "tvChannels": 0
+    "tvChannels": 292
   },
   {
     "code": "RU",
@@ -4365,7 +4365,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/ru.png",
     "googleMap": "https://www.google.com/maps/search/Russia",
-    "tvChannels": 0
+    "tvChannels": 1056
   },
   {
     "code": "RW",
@@ -4389,7 +4389,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/rw.png",
     "googleMap": "https://www.google.com/maps/search/Rwanda",
-    "tvChannels": 0
+    "tvChannels": 28
   },
   {
     "code": "RE",
@@ -4413,7 +4413,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/re.png",
     "googleMap": "https://www.google.com/maps/search/R%C3%A9union",
-    "tvChannels": 0
+    "tvChannels": 11
   },
   {
     "code": "BL",
@@ -4461,7 +4461,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/sh.png",
     "googleMap": "https://www.google.com/maps/search/Saint%20Helena%2C%20Ascension%20and%20Tristan%20da%20Cunha",
-    "tvChannels": 0
+    "tvChannels": 1
   },
   {
     "code": "KN",
@@ -4485,7 +4485,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/kn.png",
     "googleMap": "https://www.google.com/maps/search/Saint%20Kitts%20and%20Nevis",
-    "tvChannels": 0
+    "tvChannels": 5
   },
   {
     "code": "LC",
@@ -4509,7 +4509,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/lc.png",
     "googleMap": "https://www.google.com/maps/search/Saint%20Lucia",
-    "tvChannels": 0
+    "tvChannels": 15
   },
   {
     "code": "MF",
@@ -4557,7 +4557,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/pm.png",
     "googleMap": "https://www.google.com/maps/search/Saint%20Pierre%20and%20Miquelon",
-    "tvChannels": 0
+    "tvChannels": 1
   },
   {
     "code": "VC",
@@ -4581,7 +4581,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/vc.png",
     "googleMap": "https://www.google.com/maps/search/Saint%20Vincent%20and%20the%20Grenadines",
-    "tvChannels": 0
+    "tvChannels": 4
   },
   {
     "code": "WS",
@@ -4605,7 +4605,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/ws.png",
     "googleMap": "https://www.google.com/maps/search/Samoa",
-    "tvChannels": 0
+    "tvChannels": 9
   },
   {
     "code": "SM",
@@ -4629,7 +4629,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/sm.png",
     "googleMap": "https://www.google.com/maps/search/San%20Marino",
-    "tvChannels": 0
+    "tvChannels": 2
   },
   {
     "code": "SA",
@@ -4653,7 +4653,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/sa.png",
     "googleMap": "https://www.google.com/maps/search/Saudi%20Arabia",
-    "tvChannels": 0
+    "tvChannels": 167
   },
   {
     "code": "SN",
@@ -4677,7 +4677,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/sn.png",
     "googleMap": "https://www.google.com/maps/search/Senegal",
-    "tvChannels": 0
+    "tvChannels": 102
   },
   {
     "code": "RS",
@@ -4701,7 +4701,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/rs.png",
     "googleMap": "https://www.google.com/maps/search/Serbia",
-    "tvChannels": 0
+    "tvChannels": 382
   },
   {
     "code": "SC",
@@ -4725,7 +4725,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/sc.png",
     "googleMap": "https://www.google.com/maps/search/Seychelles",
-    "tvChannels": 0
+    "tvChannels": 6
   },
   {
     "code": "SL",
@@ -4749,7 +4749,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/sl.png",
     "googleMap": "https://www.google.com/maps/search/Sierra%20Leone",
-    "tvChannels": 0
+    "tvChannels": 16
   },
   {
     "code": "SG",
@@ -4773,7 +4773,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/sg.png",
     "googleMap": "https://www.google.com/maps/search/Singapore",
-    "tvChannels": 0
+    "tvChannels": 94
   },
   {
     "code": "SX",
@@ -4797,7 +4797,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/sx.png",
     "googleMap": "https://www.google.com/maps/search/Sint%20Maarten",
-    "tvChannels": 0
+    "tvChannels": 14
   },
   {
     "code": "SK",
@@ -4821,7 +4821,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/sk.png",
     "googleMap": "https://www.google.com/maps/search/Slovakia",
-    "tvChannels": 0
+    "tvChannels": 130
   },
   {
     "code": "SI",
@@ -4845,7 +4845,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/si.png",
     "googleMap": "https://www.google.com/maps/search/Slovenia",
-    "tvChannels": 0
+    "tvChannels": 135
   },
   {
     "code": "SB",
@@ -4869,7 +4869,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/sb.png",
     "googleMap": "https://www.google.com/maps/search/Solomon%20Islands",
-    "tvChannels": 0
+    "tvChannels": 4
   },
   {
     "code": "SO",
@@ -4893,7 +4893,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/so.png",
     "googleMap": "https://www.google.com/maps/search/Somalia",
-    "tvChannels": 0
+    "tvChannels": 25
   },
   {
     "code": "ZA",
@@ -4917,7 +4917,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/za.png",
     "googleMap": "https://www.google.com/maps/search/South%20Africa",
-    "tvChannels": 0
+    "tvChannels": 225
   },
   {
     "code": "GS",
@@ -4965,7 +4965,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/kr.png",
     "googleMap": "https://www.google.com/maps/search/South%20Korea",
-    "tvChannels": 0
+    "tvChannels": 311
   },
   {
     "code": "SS",
@@ -4989,7 +4989,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/ss.png",
     "googleMap": "https://www.google.com/maps/search/South%20Sudan",
-    "tvChannels": 0
+    "tvChannels": 10
   },
   {
     "code": "ES",
@@ -5013,7 +5013,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/es.png",
     "googleMap": "https://www.google.com/maps/search/Spain",
-    "tvChannels": 0
+    "tvChannels": 676
   },
   {
     "code": "LK",
@@ -5037,7 +5037,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/lk.png",
     "googleMap": "https://www.google.com/maps/search/Sri%20Lanka",
-    "tvChannels": 0
+    "tvChannels": 93
   },
   {
     "code": "SD",
@@ -5061,7 +5061,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/sd.png",
     "googleMap": "https://www.google.com/maps/search/Sudan",
-    "tvChannels": 0
+    "tvChannels": 31
   },
   {
     "code": "SR",
@@ -5085,7 +5085,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/sr.png",
     "googleMap": "https://www.google.com/maps/search/Suriname",
-    "tvChannels": 0
+    "tvChannels": 56
   },
   {
     "code": "SJ",
@@ -5133,7 +5133,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/se.png",
     "googleMap": "https://www.google.com/maps/search/Sweden",
-    "tvChannels": 0
+    "tvChannels": 418
   },
   {
     "code": "CH",
@@ -5157,7 +5157,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/ch.png",
     "googleMap": "https://www.google.com/maps/search/Switzerland",
-    "tvChannels": 0
+    "tvChannels": 171
   },
   {
     "code": "SY",
@@ -5181,7 +5181,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/sy.png",
     "googleMap": "https://www.google.com/maps/search/Syria",
-    "tvChannels": 0
+    "tvChannels": 30
   },
   {
     "code": "ST",
@@ -5205,7 +5205,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/st.png",
     "googleMap": "https://www.google.com/maps/search/S%C3%A3o%20Tom%C3%A9%20and%20Pr%C3%ADncipe",
-    "tvChannels": 0
+    "tvChannels": 1
   },
   {
     "code": "TW",
@@ -5229,7 +5229,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/tw.png",
     "googleMap": "https://www.google.com/maps/search/Taiwan",
-    "tvChannels": 0
+    "tvChannels": 154
   },
   {
     "code": "TJ",
@@ -5253,7 +5253,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/tj.png",
     "googleMap": "https://www.google.com/maps/search/Tajikistan",
-    "tvChannels": 0
+    "tvChannels": 16
   },
   {
     "code": "TZ",
@@ -5277,7 +5277,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/tz.png",
     "googleMap": "https://www.google.com/maps/search/Tanzania",
-    "tvChannels": 0
+    "tvChannels": 93
   },
   {
     "code": "TH",
@@ -5301,7 +5301,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/th.png",
     "googleMap": "https://www.google.com/maps/search/Thailand",
-    "tvChannels": 0
+    "tvChannels": 262
   },
   {
     "code": "TL",
@@ -5325,7 +5325,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/tl.png",
     "googleMap": "https://www.google.com/maps/search/Timor-Leste",
-    "tvChannels": 0
+    "tvChannels": 5
   },
   {
     "code": "TG",
@@ -5349,7 +5349,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/tg.png",
     "googleMap": "https://www.google.com/maps/search/Togo",
-    "tvChannels": 0
+    "tvChannels": 41
   },
   {
     "code": "TK",
@@ -5397,7 +5397,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/to.png",
     "googleMap": "https://www.google.com/maps/search/Tonga",
-    "tvChannels": 0
+    "tvChannels": 4
   },
   {
     "code": "TT",
@@ -5421,7 +5421,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/tt.png",
     "googleMap": "https://www.google.com/maps/search/Trinidad%20and%20Tobago",
-    "tvChannels": 0
+    "tvChannels": 44
   },
   {
     "code": "TN",
@@ -5445,7 +5445,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/tn.png",
     "googleMap": "https://www.google.com/maps/search/Tunisia",
-    "tvChannels": 0
+    "tvChannels": 28
   },
   {
     "code": "TM",
@@ -5469,7 +5469,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/tm.png",
     "googleMap": "https://www.google.com/maps/search/Turkmenistan",
-    "tvChannels": 0
+    "tvChannels": 8
   },
   {
     "code": "TC",
@@ -5493,7 +5493,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/tc.png",
     "googleMap": "https://www.google.com/maps/search/Turks%20and%20Caicos%20Islands",
-    "tvChannels": 0
+    "tvChannels": 4
   },
   {
     "code": "TV",
@@ -5517,7 +5517,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/tv.png",
     "googleMap": "https://www.google.com/maps/search/Tuvalu",
-    "tvChannels": 0
+    "tvChannels": 2
   },
   {
     "code": "TR",
@@ -5541,7 +5541,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/tr.png",
     "googleMap": "https://www.google.com/maps/search/T%C3%BCrkiye",
-    "tvChannels": 0
+    "tvChannels": 444
   },
   {
     "code": "UG",
@@ -5565,7 +5565,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/ug.png",
     "googleMap": "https://www.google.com/maps/search/Uganda",
-    "tvChannels": 0
+    "tvChannels": 111
   },
   {
     "code": "UA",
@@ -5589,7 +5589,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/ua.png",
     "googleMap": "https://www.google.com/maps/search/Ukraine",
-    "tvChannels": 0
+    "tvChannels": 403
   },
   {
     "code": "AE",
@@ -5613,7 +5613,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/ae.png",
     "googleMap": "https://www.google.com/maps/search/United%20Arab%20Emirates",
-    "tvChannels": 0
+    "tvChannels": 141
   },
   {
     "code": "GB",
@@ -5661,7 +5661,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/us.png",
     "googleMap": "https://www.google.com/maps/search/United%20States",
-    "tvChannels": 0
+    "tvChannels": 5254
   },
   {
     "code": "UM",
@@ -5709,7 +5709,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/vi.png",
     "googleMap": "https://www.google.com/maps/search/United%20States%20Virgin%20Islands",
-    "tvChannels": 0
+    "tvChannels": 9
   },
   {
     "code": "UY",
@@ -5733,7 +5733,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/uy.png",
     "googleMap": "https://www.google.com/maps/search/Uruguay",
-    "tvChannels": 0
+    "tvChannels": 158
   },
   {
     "code": "UZ",
@@ -5757,7 +5757,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/uz.png",
     "googleMap": "https://www.google.com/maps/search/Uzbekistan",
-    "tvChannels": 0
+    "tvChannels": 72
   },
   {
     "code": "VU",
@@ -5781,7 +5781,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/vu.png",
     "googleMap": "https://www.google.com/maps/search/Vanuatu",
-    "tvChannels": 0
+    "tvChannels": 3
   },
   {
     "code": "VA",
@@ -5805,7 +5805,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/va.png",
     "googleMap": "https://www.google.com/maps/search/Vatican%20City",
-    "tvChannels": 0
+    "tvChannels": 7
   },
   {
     "code": "VE",
@@ -5829,7 +5829,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/ve.png",
     "googleMap": "https://www.google.com/maps/search/Venezuela",
-    "tvChannels": 0
+    "tvChannels": 200
   },
   {
     "code": "VN",
@@ -5853,7 +5853,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/vn.png",
     "googleMap": "https://www.google.com/maps/search/Vietnam",
-    "tvChannels": 0
+    "tvChannels": 244
   },
   {
     "code": "WF",
@@ -5877,7 +5877,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/wf.png",
     "googleMap": "https://www.google.com/maps/search/Wallis%20and%20Futuna",
-    "tvChannels": 0
+    "tvChannels": 1
   },
   {
     "code": "EH",
@@ -5901,7 +5901,7 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/eh.png",
     "googleMap": "https://www.google.com/maps/search/Western%20Sahara",
-    "tvChannels": 0
+    "tvChannels": 1
   },
   {
     "code": "YE",
@@ -5925,7 +5925,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/ye.png",
     "googleMap": "https://www.google.com/maps/search/Yemen",
-    "tvChannels": 0
+    "tvChannels": 23
   },
   {
     "code": "ZM",
@@ -5949,7 +5949,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/zm.png",
     "googleMap": "https://www.google.com/maps/search/Zambia",
-    "tvChannels": 0
+    "tvChannels": 56
   },
   {
     "code": "ZW",
@@ -5973,7 +5973,7 @@
     "unMember": "হ্যাঁ",
     "flag": "https://flagcdn.com/w320/zw.png",
     "googleMap": "https://www.google.com/maps/search/Zimbabwe",
-    "tvChannels": 0
+    "tvChannels": 21
   },
   {
     "code": "AX",
@@ -5997,6 +5997,6 @@
     "unMember": "না",
     "flag": "https://flagcdn.com/w320/ax.png",
     "googleMap": "https://www.google.com/maps/search/%C3%85land%20Islands",
-    "tvChannels": 0
+    "tvChannels": 1
   }
 ]

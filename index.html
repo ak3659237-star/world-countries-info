@@ -42,11 +42,11 @@ iframe{width:100%;height:210px;border:0;border-radius:8px;margin-top:10px}
 <script>
 let data=[],ecoCache=JSON.parse(localStorage.getItem('ecoCache')||'{}');
 async function startApp(){
-  try{let r=await fetch('countries_full.json');data=await r.json();stats();draw();}catch(e){}
+  try{let r=await fetch('countries_full.json');if(r.ok){data=await r.json();stats();draw();}}catch(e){}
   try{
     let [pr,tr]=await Promise.all([fetch('https://restcountries.com/v3.1/all?fields=cca2,population,latlng,landlocked,borders,timezones').catch(()=>null),fetch('https://iptv-org.github.io/api/channels.json')]);
     let pl=pr&&pr.ok?await pr.json():[],tl=await tr.json(),pm={},tm={};
-    if(Array.isArray(pl))pl.forEach(x=>{if(x.cca2)pm[x.cca2.toUpperCase()]=x});
+    if(Array.isArray(pl))pl.forEach(x=>{if(x.cca2)pm[x.cca2.toUpperCase()]=x});if(!data.length)data=pl.map(x=>({code:x.cca2,cca3:x.cca3||'',name:x.name?.common||'',official:x.name?.official||'',capital:(x.capital||['N/A'])[0],region:x.region||'',subregion:x.subregion||'',population:0,area:x.area||0,currency:Object.keys(x.currencies||{}).join(', ')||'N/A',languages:Object.values(x.languages||{}).join(', ')||'N/A',phone:(x.idd?.root||'')+(x.idd?.suffixes?.[0]||''),tld:(x.tld||[''])[0],timezones:x.timezones||[],unMember:x.unMember?'হ্যাঁ':'না',flag:'https://flagcdn.com/w320/'+x.cca2.toLowerCase()+'.png',googleMap:'https://www.google.com/maps/place/'+encodeURIComponent(x.name?.common||''),tvChannels:0}));
     if(Array.isArray(tl))tl.forEach(x=>{let k=(x.country||'').toUpperCase().trim();if(k)tm[k]=(tm[k]||0)+1});
     data.forEach(c=>{
       let k=c.code.toUpperCase(),x=pm[k];
@@ -73,21 +73,30 @@ async function findCo(){
     coRes.innerHTML=`<div style="display:flex;justify-content:space-between"><h3 style="color:#38bdf8">🏢 ${wd.title||title}</h3><button onclick="coRes.style.display='none'" style="background:#ef4444;color:#fff;border:0;padding:2px 8px;border-radius:5px">✕</button></div><small style="color:#94a3b8">${desc}</small><table><tr><td>🌍 মূল দেশ</td><td><b>${country}</b></td></tr><tr><td>📍 সদর দপ্তর</td><td>${hq}</td></tr><tr><td>👤 প্রতিষ্ঠাতা</td><td>${founder}</td></tr><tr><td>🏛️ প্যারেন্ট মালিক</td><td><b>${parent}</b></td></tr><tr><td>🏭 খাত</td><td>${ind}</td></tr></table><p style="font-size:.82rem;margin-top:8px;color:#cbd5e1">${wd.extract||''}</p>`;
   }catch(e){coRes.innerHTML='⚠️ ডেটা লোড হয়নি, আবার চেষ্টা করুন।';}
 }
+function renderCos(flt){
+  let box=document.getElementById('cCos');if(!box)return;
+  if(!curCos.length){box.innerHTML='এই দেশের তালিকাভুক্ত কোম্পানি ডেটা নেই';return;}
+  if(!document.getElementById('coItems')){
+    box.innerHTML=`<div style="color:#10b981;font-size:.8rem;font-weight:700;margin-bottom:5px">মোট পাওয়া গেছে: ${curCos.length}টি কোম্পানি (নামের ওপর চাপলে মূল গোড়া দেখাবে):</div><input placeholder="🔎 এই দেশের কোম্পানির ভেতর খুঁজুন..." oninput="renderCos(this.value)" style="padding:7px;font-size:.8rem;margin-bottom:5px"><div id="coItems" class="co-list"></div>`;
+  }
+  let list=curCos.filter(x=>x.name.toLowerCase().includes(flt.toLowerCase()));
+  document.getElementById('coItems').innerHTML=list.map(i=>`<span class="co-tag" onclick="coDetail(curCos[${curCos.indexOf(i)}].id,curCos[${curCos.indexOf(i)}].name)">🏢 ${i.name}</span>`).join('');
+}
 async function getEco(code){
   if(ecoCache[code])return ecoCache[code];
   try{
     let [g,gr,pc,inf]=await Promise.all([
-      fetch(`https://api.worldbank.org/v2/country/${code}/indicator/NY.GDP.MKTP.CD?format=json&per_page=1`).then(r=>r.json()),
-      fetch(`https://api.worldbank.org/v2/country/${code}/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=1`).then(r=>r.json()),
-      fetch(`https://api.worldbank.org/v2/country/${code}/indicator/NY.GDP.PCAP.CD?format=json&per_page=1`).then(r=>r.json()),
-      fetch(`https://api.worldbank.org/v2/country/${code}/indicator/FP.CPI.TOTL.ZG?format=json&per_page=1`).then(r=>r.json())
+      fetch(`https://api.worldbank.org/v2/country/${code}/indicator/NY.GDP.MKTP.CD?format=json&per_page=5`).then(r=>r.json()),
+      fetch(`https://api.worldbank.org/v2/country/${code}/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=5`).then(r=>r.json()),
+      fetch(`https://api.worldbank.org/v2/country/${code}/indicator/NY.GDP.PCAP.CD?format=json&per_page=5`).then(r=>r.json()),
+      fetch(`https://api.worldbank.org/v2/country/${code}/indicator/FP.CPI.TOTL.ZG?format=json&per_page=5`).then(r=>r.json())
     ]);
-    let gdp=g[1]?.[0]?.value,rate=gr[1]?.[0]?.value,cap=pc[1]?.[0]?.value,cpi=inf[1]?.[0]?.value;
+    let fv=a=>a?.[1]?.find(x=>x.value!==null)?.value??null;let gdp=fv(g),rate=fv(gr),cap=fv(pc),cpi=fv(inf);
     let res={gdp:gdp?'$'+(gdp/1e9).toFixed(1)+'B':'N/A',rate:rate!=null?rate.toFixed(2)+'%':'N/A',cap:cap?'$'+Math.round(cap).toLocaleString():'N/A',cpi:cpi!=null?cpi.toFixed(2)+'%':'N/A'};
     if(gdp)ecoCache[code]=res,localStorage.setItem('ecoCache',JSON.stringify(ecoCache));return res;
   }catch(e){return {gdp:'N/A',rate:'N/A',cap:'N/A',cpi:'N/A'};}
 }
-async function loadCountryCos(code){
+async function loadCountryCos(code){actCode=code;
   let box=document.getElementById('cCos');
   try{
     let q=`SELECT DISTINCT ?label WHERE { ?c wdt:P31/wdt:P279* wd:Q4830453; wdt:P17 ?country. ?country wdt:P297 "${code}". ?c rdfs:label ?label. FILTER(LANG(?label)="en") } LIMIT 10`;
@@ -102,7 +111,7 @@ function draw(){
   let s=q.value.toLowerCase(),r=reg.value,o=srt.value;
   let f=data.filter(c=>(r==='ALL'||c.region===r)&&(!s||c.name.toLowerCase().includes(s)||c.capital.toLowerCase().includes(s)||c.currency.toLowerCase().includes(s)||c.languages.toLowerCase().includes(s)));
   if(o==='pop')f.sort((a,b)=>b.population-a.population);else if(o==='area')f.sort((a,b)=>b.area-a.area);else if(o==='tv')f.sort((a,b)=>b.tvChannels-a.tvChannels);else f.sort((a,b)=>a.name.localeCompare(b.name));
-  grid.innerHTML=f.map(c=>`<div class="card"><div class="top"><img src="${c.flag}" loading="lazy"><div><h3 style="font-size:.98rem">${c.name} (${c.code})</h3><small style="color:#38bdf8">${c.region}</small></div></div><div style="padding:11px;flex:1"><div class="row"><span class="lbl">🏛️ রাজধানী:</span><span>${c.capital}</span></div><div class="row"><span class="lbl">👥 জনসংখ্যা:</span><span>${c.population.toLocaleString()}${df(c.pDiff)}</span></div><div class="row"><span class="lbl">📐 আয়তন:</span><span>${c.area.toLocaleString()} km²</span></div><div class="row"><span class="lbl">💰 মুদ্রা:</span><span>${c.currency}</span></div><div class="row"><span class="lbl">📺 টিভি:</span><span style="color:#38bdf8">${c.tvChannels} টি${df(c.tDiff)}</span></div></div><div class="acts"><button class="btn b1" onclick="show('${c.code}')">📋 ডিটেলস</button><a class="btn b2" href="${c.googleMap}" target="_blank">🗺️ ম্যাপ</a><a class="btn b3" href="tv.html?code=${c.code}&name=${encodeURIComponent(c.name)}">📺 টিভি (${c.tvChannels})</a></div></div>`).join('');
+  grid.innerHTML=f.map(c=>`<div class="card"><div class="top"><img src="${c.flag}" loading="lazy"><div><h3 style="font-size:.98rem">${c.name} (${c.code})</h3><small style="color:#38bdf8">${c.region}</small></div></div><div style="padding:11px;flex:1"><div class="row"><span class="lbl">🏛️ রাজধানী:</span><span>${c.capital}</span></div><div class="row"><span class="lbl">👥 জনসংখ্যা:</span><span>${c.population.toLocaleString()}${df(c.pDiff)}</span></div><div class="row"><span class="lbl">📐 আয়তন:</span><span>${c.area.toLocaleString()} km²</span></div><div class="row"><span class="lbl">💰 মুদ্রা:</span><span>${c.currency}</span></div><div class="row"><span class="lbl">📺 টিভি:</span><span style="color:#38bdf8">${c.tvChannels} টি${df(c.tDiff)}</span></div></div><div class="acts"><button class="btn b1" onclick="show('${c.code}')">📋 ডিটেলস</button><a class="btn b2" href="${c.googleMap}" target="_blank">🗺️ ম্যাপ</a><a class="btn b3" href="country_tv.html?code=${c.code}&name=${encodeURIComponent(c.name)}">📺 টিভি (${c.tvChannels})</a></div></div>`).join('');
 }
 async function show(code){
   let c=data.find(x=>x.code===code),eco=await getEco(code),sn=localStorage.getItem('note_'+code)||'';

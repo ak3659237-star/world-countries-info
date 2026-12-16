@@ -82,6 +82,16 @@ function renderCos(flt){
   let list=curCos.filter(x=>x.name.toLowerCase().includes(flt.toLowerCase()));
   document.getElementById('coItems').innerHTML=list.map(i=>`<span class="co-tag" onclick="coDetail(curCos[${curCos.indexOf(i)}].id,curCos[${curCos.indexOf(i)}].name)">🏢 ${i.name}</span>`).join('');
 }
+async function coDetail(id,title){
+  let cd=document.getElementById('coBox');cd.style.display='block';cd.innerHTML='🔄 <b>'+title+'</b>-এর তথ্য লোড হচ্ছে...';
+  try{
+    let [wd,ed]=await Promise.all([fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`).catch(()=>null),fetch(`https://www.wikidata.org/wiki/Special:EntityData/${id}.json`).then(r=>r.json())]);
+    let wj=wd&&wd.ok?await wd.json():{},cl=ed.entities[id].claims||{};
+    let getV=async(p)=>{if(!cl[p])return 'তথ্য নেই';let ids=cl[p].slice(0,3).map(x=>x.mainsnak?.datavalue?.value?.id).filter(Boolean);if(!ids.length){let v=cl[p][0]?.mainsnak?.datavalue?.value;return v?.time?.slice(1,5)||v?.text||(typeof v==='string'?v:'তথ্য নেই');}let d=await fetch(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${ids.join('|')}&props=labels&languages=en&format=json&origin=*`).then(r=>r.json());return ids.map(i=>d.entities[i]?.labels?.en?.value).filter(Boolean).join(', ');};
+    let [country,hq,founder,parent,ind,subs]=await Promise.all([getV('P17'),getV('P159'),getV('P112'),getV('P749'),getV('P452'),getV('P355')]);
+    cd.innerHTML=`<div style="display:flex;justify-content:space-between"><b style="color:#38bdf8">${wj.title||title}</b><button onclick="coBox.style.display='none'" style="background:#ef4444;color:#fff;border:0;padding:2px 7px;border-radius:4px">✕</button></div><table><tr><td>🌍 মূল দেশ</td><td><b>${country}</b></td></tr><tr><td>📍 সদর দপ্তর</td><td>${hq}</td></tr><tr><td>👤 প্রতিষ্ঠাতা</td><td>${founder}</td></tr><tr><td>🏛️ প্যারেন্ট মালিক</td><td><b>${parent}</b></td></tr><tr><td>🏭 খাত</td><td>${ind}</td></tr><tr><td>🌐 সাবসিডিয়ারি</td><td>${subs}</td></tr></table><p style="font-size:.8rem;margin-top:6px;color:#cbd5e1">${wj.extract||''}</p>`;
+  }catch(e){cd.innerHTML='⚠️ তথ্য লোড হয়নি।';}
+}
 async function getEco(code){
   if(ecoCache[code])return ecoCache[code];
   try{

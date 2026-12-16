@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Country Live TV Player</title>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#0b0f19;color:#f1f5f9;padding-bottom:40px}
+header{background:#111827;padding:14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1e293b;position:sticky;top:0;z-index:50}
+.back{background:#1e293b;color:#38bdf8;padding:7px 12px;border-radius:8px;text-decoration:none;font-size:.85rem;font-weight:600}
+.player-wrap{max-width:900px;margin:12px auto;padding:0 12px}
+video{width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;border:1px solid #334155}
+.now{margin-top:8px;padding:10px;background:#131a2a;border-radius:8px;font-size:.9rem;color:#38bdf8}
+.ctrl{max-width:900px;margin:10px auto;padding:0 12px}
+input{width:100%;padding:11px;border-radius:8px;border:1px solid #334155;background:#131a2a;color:#fff;font-size:.95rem}
+.grid{max-width:900px;margin:10px auto;padding:0 12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+.ch{background:#131a2a;border:1px solid #1e293b;border-radius:10px;padding:10px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
+.ch:hover,.ch.active{border-color:#38bdf8;background:#1e293b}
+.ch img{width:52px;height:36px;object-fit:contain;background:#0f172a;border-radius:6px;padding:2px}
+.ch span{font-size:.82rem;font-weight:600;word-break:break-word}
+.msg{text-align:center;padding:30px;color:#94a3b8}
+</style></head><body>
+<header>
+<div style="display:flex;align-items:center;gap:10px">
+<img id="cFlag" style="width:40px;height:26px;border-radius:4px;object-fit:cover">
+<div><h2 id="cTitle" style="font-size:1.05rem;color:#38bdf8">Loading...</h2><small id="cCount" style="color:#94a3b8">চ্যানেল লোড হচ্ছে...</small></div>
+</div>
+<a class="back" href="global_os.html">⬅️ সব দেশ</a>
+</header>
+<div class="player-wrap">
+<video id="vid" controls autoplay playsinline></video>
+<div class="now" id="nowTxt">📺 নিচের তালিকা থেকে যেকোনো একটি চ্যানেলে ক্লিক করুন</div>
+</div>
+<div class="ctrl"><input id="q" placeholder="🔍 এই দেশের চ্যানেল খুঁজুন..."></div>
+<div class="grid" id="grid"><div class="msg">🔄 লাইভ চ্যানেল লোড হচ্ছে...</div></div>
+<script>
+let p=new URLSearchParams(location.search);
+let code=(p.get('code')||'BD').toUpperCase();
+let cname=p.get('name')||code;
+cTitle.innerText=cname+' Live TV';
+cFlag.src=`https://flagcdn.com/w160/${code.toLowerCase()}.png`;
+let list=[],hls=null;
+
+async function loadTV(){
+  try{
+    let [cr,sr]=await Promise.all([
+      fetch('https://iptv-org.github.io/api/channels.json'),
+      fetch('https://iptv-org.github.io/api/streams.json')
+    ]);
+    let chs=await cr.json(),sts=await sr.json(),sMap={};
+    sts.forEach(s=>{if(s.channel&&s.url&&!sMap[s.channel])sMap[s.channel]=s.url;});
+    list=chs.filter(c=>(c.country||'').toUpperCase()===code && sMap[c.id])
+            .map(c=>({name:c.name,logo:c.logo||cFlag.src,url:sMap[c.id]}));
+    cCount.innerText=`মোট চালু চ্যানেল: ${list.length} টি`;
+    draw();
+    if(list.length>0)play(0);
+  }catch(e){grid.innerHTML='<div class="msg">চ্যানেল লোড করতে সমস্যা হয়েছে।</div>';}
+}
+function draw(){
+  let s=q.value.toLowerCase();
+  let f=list.filter(x=>x.name.toLowerCase().includes(s));
+  if(!f.length){grid.innerHTML='<div class="msg">কোনো লাইভ স্ট্রিম পাওয়া যায়নি।</div>';return;}
+  grid.innerHTML=f.map((c,i)=>`<div class="ch" onclick="playUrl('${c.url.replace(/'/g,"")}','${c.name.replace(/'/g,"")}',this)"><img src="${c.logo}" onerror="this.src='${cFlag.src}'"><span>${c.name}</span></div>`).join('');
+}
+function play(idx){if(list[idx])playUrl(list[idx].url,list[idx].name,document.querySelectorAll('.ch')[idx]);}
+function playUrl(url,name,el){
+  document.querySelectorAll('.ch').forEach(x=>x.classList.remove('active'));
+  if(el)el.classList.add('active');
+  nowTxt.innerText='🔴 এখন চলছে: '+name;
+  if(hls){hls.destroy();hls=null;}
+  if(Hls.isSupported()&&url.includes('.m3u8')){
+    hls=new Hls();hls.loadSource(url);hls.attachMedia(vid);
+    hls.on(Hls.Events.MANIFEST_PARSED,()=>vid.play().catch(()=>{}));
+  }else{vid.src=url;vid.play().catch(()=>{});}
+}
+q.oninput=draw;loadTV();
+</script></body></html>

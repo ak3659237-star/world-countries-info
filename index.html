@@ -1,80 +1,118 @@
-<!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>World Countries Info | লাইভ অটো-আপডেট</title>
-<style>
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Global Intelligence & Geoeconomic OS</title><style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
 body{background:#0b0f19;color:#f1f5f9;padding-bottom:40px}
-header{background:#111827;padding:18px 14px;text-align:center;border-bottom:1px solid #1e293b;position:sticky;top:0;z-index:50}
-header h1{color:#38bdf8;font-size:1.35rem;margin-bottom:4px}
-.sync{font-size:.76rem;color:#10b981;margin-top:4px}
-.pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:8px}
-.pill{background:#1e293b;color:#38bdf8;padding:4px 10px;border-radius:15px;font-size:.8rem}
-.bar{max-width:1100px;margin:14px auto;padding:0 14px;display:grid;grid-template-columns:1fr;gap:10px}
-@media(min-width:600px){.bar{grid-template-columns:2fr 1fr 1fr}}
-input,select{width:100%;padding:11px;border-radius:8px;border:1px solid #334155;background:#131a2a;color:#fff;font-size:.95rem}
-.grid{max-width:1100px;margin:0 auto;padding:0 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+header{background:#111827;padding:16px 12px;text-align:center;border-bottom:1px solid #1e293b;position:sticky;top:0;z-index:50}
+header h1{color:#38bdf8;font-size:1.3rem}
+.sync{font-size:.75rem;color:#10b981;margin-top:4px}
+.pills{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:8px}
+.pill{background:#1e293b;color:#38bdf8;padding:4px 9px;border-radius:14px;font-size:.78rem}
+.wrap{max-width:1100px;margin:10px auto;padding:0 12px}
+.ai-bar{display:flex;gap:6px;background:#131a2a;padding:8px;border-radius:10px;border:1px solid #38bdf8}
+.ai-bar input{border:0;background:transparent;color:#fff;flex:1;font-size:.9rem;outline:none}
+.btn-s{background:#38bdf8;color:#0f172a;border:0;padding:7px 12px;border-radius:7px;font-weight:700;cursor:pointer;font-size:.8rem}
+.ai-res{margin-top:8px;background:#131a2a;border:1px solid #38bdf8;border-radius:10px;padding:12px;display:none}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
 .card{background:#131a2a;border:1px solid #1e293b;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-.top{display:flex;align-items:center;gap:12px;padding:12px;background:#0f172a;border-bottom:1px solid #1e293b}
-.top img{width:54px;height:36px;object-fit:cover;border-radius:5px}
-.top h2{font-size:1rem}.top span{font-size:.78rem;color:#38bdf8}
-.body{padding:12px;font-size:.86rem;flex-grow:1}
-.row{display:flex;justify-content:space-between;margin-bottom:6px;gap:8px}
-.lbl{color:#94a3b8}.val{text-align:right;font-weight:500}
-.up{color:#10b981;font-size:.74rem;font-weight:700;margin-left:4px}
-.dn{color:#f87171;font-size:.74rem;font-weight:700;margin-left:4px}
-.acts{padding:10px 12px;border-top:1px solid #1e293b;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
-.btn{padding:8px 4px;border-radius:6px;text-align:center;font-size:.78rem;font-weight:600;text-decoration:none;border:none;cursor:pointer;color:#fff}
+.top{display:flex;align-items:center;gap:10px;padding:11px;background:#0f172a;border-bottom:1px solid #1e293b}
+.top img{width:50px;height:34px;object-fit:cover;border-radius:4px}
+.row{display:flex;justify-content:space-between;margin-bottom:5px;font-size:.85rem}
+.lbl{color:#94a3b8}.up{color:#10b981;font-size:.73rem;font-weight:700}.dn{color:#f87171;font-size:.73rem;font-weight:700}
+.acts{padding:9px;border-top:1px solid #1e293b;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.btn{padding:7px 4px;border-radius:6px;text-align:center;font-size:.76rem;font-weight:600;text-decoration:none;border:0;cursor:pointer;color:#fff}
 .b1{background:#2563eb}.b2{background:#059669}.b3{background:#d97706}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99;padding:15px;overflow-y:auto;align-items:center;justify-content:center}
+input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #334155;background:#131a2a;color:#fff;font-size:.9rem}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.86);z-index:99;padding:12px;align-items:center;justify-content:center}
 .modal.on{display:flex}
-.box{background:#131a2a;border:1px solid #38bdf8;border-radius:14px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto;padding:18px;position:relative}
-.cls{position:absolute;top:12px;right:12px;background:#ef4444;color:#fff;border:none;width:30px;height:30px;border-radius:50%;cursor:pointer}
-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.88rem}
-td{padding:8px 5px;border-bottom:1px solid #1e293b}td:first-child{color:#94a3b8;width:38%}
-iframe{width:100%;height:220px;border:0;border-radius:8px;margin-top:12px}
+.box{background:#131a2a;border:1px solid #38bdf8;border-radius:12px;max-width:620px;width:100%;max-height:90vh;overflow-y:auto;padding:16px;position:relative}
+.cls{position:absolute;top:10px;right:10px;background:#ef4444;color:#fff;border:0;width:28px;height:28px;border-radius:50%;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.84rem}
+td,th{padding:7px 4px;border-bottom:1px solid #1e293b;text-align:left}td:first-child{color:#94a3b8;width:36%}
+iframe{width:100%;height:210px;border:0;border-radius:8px;margin-top:10px}
 </style></head><body>
-<header><h1>🌍 World Countries Info</h1>
-<div class="sync" id="syncTxt">🔄 লাইভ ডেটা সিঙ্ক হচ্ছে...</div>
+<header><h1>🌍 Global Intelligence OS</h1><div class="sync" id="syncTxt">🔄 লাইভ ডেটা সিঙ্ক হচ্ছে...</div>
 <div class="pills"><span class="pill" id="p1">দেশ: 0</span><span class="pill" id="p2">জনসংখ্যা: 0</span><span class="pill" id="p3">টিভি: 0</span></div></header>
-<div class="bar"><input id="q" placeholder="🔍 দেশ, রাজধানী, মুদ্রা বা ভাষা খুঁজুন...">
-<select id="reg"><option value="ALL">🌐 সব মহাদেশ</option><option value="Asia">Asia</option><option value="Europe">Europe</option><option value="Africa">Africa</option><option value="Americas">Americas</option><option value="Oceania">Oceania</option></select>
-<select id="srt"><option value="name">🔤 নাম (A-Z)</option><option value="pop">👥 জনসংখ্যা</option><option value="area">🗺️ আয়তন</option><option value="tv">📺 টিভি চ্যানেল</option></select></div>
-<div class="grid" id="grid"></div>
+<div class="wrap">
+<div class="tools"><button class="btn-s" style="background:#10b981" onclick="openCompare()">⚖️ ২ দেশের তুলনা</button><button class="btn-s" style="background:#f59e0b" onclick="exportNotes()">💾 ব্যাকআপ</button><button class="btn-s" style="background:#8b5cf6;color:#fff" onclick="impF.click()">📂 রিস্টোর</button><input type="file" id="impF" accept=".json" style="display:none" onchange="importNotes(event)"></div>
+<div class="ai-bar"><input id="coQ" placeholder="🤖 যেকোনো কোম্পানি খুঁজুন (Tata, TSMC, Apple, Nestlé)..."><button class="btn-s" onclick="findCo()">🔍 খুঁজুন</button></div>
+<div class="ai-res" id="coRes"></div>
+<div style="display:grid;grid-template-columns:1fr;gap:8px;margin:10px 0"><input id="q" placeholder="🔍 দেশ, রাজধানী, মুদ্রা বা ভাষা খুঁজুন..."><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><select id="reg"><option value="ALL">🌐 সব মহাদেশ</option><option value="Asia">Asia</option><option value="Europe">Europe</option><option value="Africa">Africa</option><option value="Americas">Americas</option><option value="Oceania">Oceania</option></select><select id="srt"><option value="name">🔤 নাম (A-Z)</option><option value="pop">👥 জনসংখ্যা</option><option value="area">🗺️ আয়তন</option><option value="tv">📺 টিভি চ্যানেল</option></select></div></div>
+<div class="grid" id="grid"></div></div>
 <div class="modal" id="mod"><div class="box"><button class="cls" onclick="mod.classList.remove('on')">✕</button><div id="mbody"></div></div></div>
 <script>
-let data=[];
+let data=[],ecoCache=JSON.parse(localStorage.getItem('ecoCache')||'{}');
 async function startApp(){
   try{let r=await fetch('countries_full.json');data=await r.json();stats();draw();}catch(e){}
   try{
-    let [pr,tr]=await Promise.all([fetch('https://raw.githubusercontent.com/mledoze/countries/master/countries.json').catch(()=>null),fetch('https://iptv-org.github.io/api/channels.json')]);
-    let pl=await pr.json(),tl=await tr.json(),pm={},tm={};
+    let [pr,tr]=await Promise.all([fetch('https://restcountries.com/v3.1/all?fields=cca2,population,latlng,landlocked,borders,timezones').catch(()=>null),fetch('https://iptv-org.github.io/api/channels.json')]);
+    let pl=pr&&pr.ok?await pr.json():[],tl=await tr.json(),pm={},tm={};
     if(Array.isArray(pl))pl.forEach(x=>{if(x.cca2)pm[x.cca2.toUpperCase()]=x});
     if(Array.isArray(tl))tl.forEach(x=>{let k=(x.country||'').toUpperCase().trim();if(k)tm[k]=(tm[k]||0)+1});
     data.forEach(c=>{
-      let k=c.code.toUpperCase();
-      if(pm[k]&&pm[k].population>0&&pm[k].population!==c.population){c.pDiff=pm[k].population-c.population;c.population=pm[k].population;}
-      if(Object.keys(tm).length>0){let nt=tm[k]||0;if(nt!==c.tvChannels){c.tDiff=nt-c.tvChannels;c.tvChannels=nt;}}
+      let k=c.code.toUpperCase(),x=pm[k];
+      if(x){
+        if(x.population>0&&x.population!==c.population){c.pDiff=x.population-c.population;c.population=x.population;}
+        c.latlng=x.latlng||[];c.landlocked=x.landlocked?'হ্যাঁ (স্থলবেষ্টিত)':'না (সমুদ্র উপকূল রয়েছে)';
+        if(Array.isArray(x.borders))c.borders=x.borders.length?x.borders.join(', ')+' ('+x.borders.length+'টি)':'দ্বীপরাষ্ট্র / স্থলসীমান্ত নেই';
+      }
+      if(Object.keys(tm).length){let nt=tm[k]||0;if(nt!==c.tvChannels){c.tDiff=nt-c.tvChannels;c.tvChannels=nt;}}
     });
-    stats();draw();
-    syncTxt.innerText='🟢 লাইভ অটো-সিঙ্ক সম্পন্ন • সর্বশেষ তথ্য আপডেটেড';
+    stats();draw();syncTxt.innerText='🟢 লাইভ অটো-সিঙ্ক সম্পন্ন • সর্বশেষ তথ্য আপডেটেড';
   }catch(e){syncTxt.innerText='🟡 অফলাইন ব্যাকআপ মোডে চলছে';syncTxt.style.color='#fbbf24';}
 }
+async function findCo(){
+  let v=coQ.value.trim();if(!v)return;coRes.style.display='block';coRes.innerHTML='🔄 <b>'+v+'</b>-এর মূল গোড়া খোঁজা হচ্ছে...';
+  try{
+    let sr=await fetch(`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(v)}&language=en&format=json&origin=*`).then(r=>r.json());
+    if(!sr.search?.length){coRes.innerHTML='❌ কোনো কোম্পানি পাওয়া যায়নি।';return;}
+    let id=sr.search[0].id,title=sr.search[0].label,desc=sr.search[0].description||'';
+    let [wd,ed]=await Promise.all([fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`).then(r=>r.json()),fetch(`https://www.wikidata.org/wiki/Special:EntityData/${id}.json`).then(r=>r.json())]);
+    let cl=ed.entities[id].claims||{};
+    let getV=async(p)=>{if(!cl[p])return 'তথ্য নেই';let ids=cl[p].slice(0,3).map(x=>x.mainsnak?.datavalue?.value?.id).filter(Boolean);if(!ids.length)return 'তথ্য নেই';let d=await fetch(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${ids.join('|')}&props=labels&languages=en&format=json&origin=*`).then(r=>r.json());return ids.map(i=>d.entities[i]?.labels?.en?.value).filter(Boolean).join(', ');};
+    let [country,hq,founder,parent,ind]=await Promise.all([getV('P17'),getV('P159'),getV('P112'),getV('P749'),getV('P452')]);
+    coRes.innerHTML=`<div style="display:flex;justify-content:space-between"><h3 style="color:#38bdf8">🏢 ${wd.title||title}</h3><button onclick="coRes.style.display='none'" style="background:#ef4444;color:#fff;border:0;padding:2px 8px;border-radius:5px">✕</button></div><small style="color:#94a3b8">${desc}</small><table><tr><td>🌍 মূল দেশ</td><td><b>${country}</b></td></tr><tr><td>📍 সদর দপ্তর</td><td>${hq}</td></tr><tr><td>👤 প্রতিষ্ঠাতা</td><td>${founder}</td></tr><tr><td>🏛️ প্যারেন্ট মালিক</td><td><b>${parent}</b></td></tr><tr><td>🏭 খাত</td><td>${ind}</td></tr></table><p style="font-size:.82rem;margin-top:8px;color:#cbd5e1">${wd.extract||''}</p>`;
+  }catch(e){coRes.innerHTML='⚠️ ডেটা লোড হয়নি, আবার চেষ্টা করুন।';}
+}
+async function getEco(code){
+  if(ecoCache[code])return ecoCache[code];
+  try{
+    let [g,gr,pc,inf]=await Promise.all([
+      fetch(`https://api.worldbank.org/v2/country/${code}/indicator/NY.GDP.MKTP.CD?format=json&per_page=1`).then(r=>r.json()),
+      fetch(`https://api.worldbank.org/v2/country/${code}/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=1`).then(r=>r.json()),
+      fetch(`https://api.worldbank.org/v2/country/${code}/indicator/NY.GDP.PCAP.CD?format=json&per_page=1`).then(r=>r.json()),
+      fetch(`https://api.worldbank.org/v2/country/${code}/indicator/FP.CPI.TOTL.ZG?format=json&per_page=1`).then(r=>r.json())
+    ]);
+    let gdp=g[1]?.[0]?.value,rate=gr[1]?.[0]?.value,cap=pc[1]?.[0]?.value,cpi=inf[1]?.[0]?.value;
+    let res={gdp:gdp?'$'+(gdp/1e9).toFixed(1)+'B':'N/A',rate:rate!=null?rate.toFixed(2)+'%':'N/A',cap:cap?'$'+Math.round(cap).toLocaleString():'N/A',cpi:cpi!=null?cpi.toFixed(2)+'%':'N/A'};
+    if(gdp)ecoCache[code]=res,localStorage.setItem('ecoCache',JSON.stringify(ecoCache));return res;
+  }catch(e){return {gdp:'N/A',rate:'N/A',cap:'N/A',cpi:'N/A'};}
+}
+async function loadCountryCos(code){
+  let box=document.getElementById('cCos');
+  try{
+    let q=`SELECT DISTINCT ?label WHERE { ?c wdt:P31/wdt:P279* wd:Q4830453; wdt:P17 ?country. ?country wdt:P297 "${code}". ?c rdfs:label ?label. FILTER(LANG(?label)="en") } LIMIT 10`;
+    let d=await fetch('https://query.wikidata.org/sparql?format=json&query='+encodeURIComponent(q)).then(r=>r.json());
+    let ns=d.results.bindings.map(x=>x.label.value);
+    box.innerHTML=ns.length?ns.map(n=>`<span onclick="mod.classList.remove('on');coQ.value='${n.replace(/'/g,"")}';findCo();window.scrollTo(0,0)" style="display:inline-block;background:#1e293b;color:#38bdf8;padding:3px 8px;border-radius:10px;margin:2px;font-size:.76rem;cursor:pointer">🏢 ${n}</span>`).join(''):'তালিকা নেই';
+  }catch(e){box.innerHTML='লোড হয়নি';}
+}
 function stats(){p1.innerText='দেশ: '+data.length;p2.innerText='জনসংখ্যা: '+(data.reduce((a,b)=>a+b.population,0)/1e9).toFixed(2)+'B';p3.innerText='টিভি: '+data.reduce((a,b)=>a+b.tvChannels,0).toLocaleString();}
-function tvUrl(c){return `tv.html?code=${encodeURIComponent(c.code)}&name=${encodeURIComponent(c.name)}`;}
-function df(d){return !d?'':(d>0?`<span class="up">(+${d.toLocaleString()}↑)</span>`:`<span class="dn">(${d.toLocaleString()}↓)</span>`);}
+function df(d){return !d?'':(d>0?`<span class="up"> (+${d.toLocaleString()}↑)</span>`:`<span class="dn"> (${d.toLocaleString()}↓)</span>`);}
 function draw(){
   let s=q.value.toLowerCase(),r=reg.value,o=srt.value;
   let f=data.filter(c=>(r==='ALL'||c.region===r)&&(!s||c.name.toLowerCase().includes(s)||c.capital.toLowerCase().includes(s)||c.currency.toLowerCase().includes(s)||c.languages.toLowerCase().includes(s)));
   if(o==='pop')f.sort((a,b)=>b.population-a.population);else if(o==='area')f.sort((a,b)=>b.area-a.area);else if(o==='tv')f.sort((a,b)=>b.tvChannels-a.tvChannels);else f.sort((a,b)=>a.name.localeCompare(b.name));
-  grid.innerHTML=f.map(c=>`<div class="card"><div class="top"><img src="${c.flag}" loading="lazy"><div><h2>${c.name} (${c.code})</h2><span>${c.region}</span></div></div><div class="body"><div class="row"><span class="lbl">🏛️ রাজধানী:</span><span class="val">${c.capital}</span></div><div class="row"><span class="lbl">👥 জনসংখ্যা:</span><span class="val">${c.population.toLocaleString()}${df(c.pDiff)}</span></div><div class="row"><span class="lbl">📐 আয়তন:</span><span class="val">${c.area.toLocaleString()} km²</span></div><div class="row"><span class="lbl">💰 মুদ্রা:</span><span class="val">${c.currency}</span></div><div class="row"><span class="lbl">📺 টিভি:</span><span class="val" style="color:#38bdf8">${c.tvChannels} টি${df(c.tDiff)}</span></div></div><div class="acts"><button class="btn b1" onclick="show('${c.code}')">📋 ডিটেলস</button><a class="btn b2" href="${c.googleMap}" target="_blank">🗺️ ম্যাপ</a><a class="btn b3" href="${tvUrl(c)}" target="_blank">📺 টিভি (${c.tvChannels})</a></div></div>`).join('');
+  grid.innerHTML=f.map(c=>`<div class="card"><div class="top"><img src="${c.flag}" loading="lazy"><div><h3 style="font-size:.98rem">${c.name} (${c.code})</h3><small style="color:#38bdf8">${c.region}</small></div></div><div style="padding:11px;flex:1"><div class="row"><span class="lbl">🏛️ রাজধানী:</span><span>${c.capital}</span></div><div class="row"><span class="lbl">👥 জনসংখ্যা:</span><span>${c.population.toLocaleString()}${df(c.pDiff)}</span></div><div class="row"><span class="lbl">📐 আয়তন:</span><span>${c.area.toLocaleString()} km²</span></div><div class="row"><span class="lbl">💰 মুদ্রা:</span><span>${c.currency}</span></div><div class="row"><span class="lbl">📺 টিভি:</span><span style="color:#38bdf8">${c.tvChannels} টি${df(c.tDiff)}</span></div></div><div class="acts"><button class="btn b1" onclick="show('${c.code}')">📋 ডিটেলস</button><a class="btn b2" href="${c.googleMap}" target="_blank">🗺️ ম্যাপ</a><a class="btn b3" href="tv.html?code=${c.code}&name=${encodeURIComponent(c.name)}">📺 টিভি (${c.tvChannels})</a></div></div>`).join('');
 }
-function show(code){
-  let c=data.find(x=>x.code===code);
-  mbody.innerHTML=`<div style="display:flex;align-items:center;gap:12px"><img src="${c.flag}" style="width:65px;height:44px;border-radius:6px"><div><h2 style="color:#38bdf8">${c.name} (${c.cca3})</h2><small>${c.official}</small></div></div><table><tr><td>🏛️ রাজধানী</td><td><b>${c.capital}</b></td></tr><tr><td>🌍 অঞ্চল</td><td>${c.region} (${c.subregion})</td></tr><tr><td>👥 জনসংখ্যা</td><td><b>${c.population.toLocaleString()}</b>${df(c.pDiff)}</td></tr><tr><td>📐 আয়তন</td><td>${c.area.toLocaleString()} km²</td></tr><tr><td>💰 মুদ্রা</td><td>${c.currency}</td></tr><tr><td>🗣️ ভাষা</td><td>${c.languages}</td></tr><tr><td>📞 কোড</td><td>${c.phone}</td></tr><tr><td>🌐 ডোমেইন</td><td>${c.tld}</td></tr><tr><td>🕒 টাইমজোন</td><td>${c.timezones.join(', ')}</td></tr><tr><td>🚧 সীমান্ত</td><td>${c.borders}</td></tr><tr><td>🏳️ স্বাধীন</td><td>${c.independent} (UN: ${c.unMember})</td></tr><tr><td>📺 ফ্রি টিভি</td><td><b>${c.tvChannels} টি</b>${df(c.tDiff)}</td></tr></table><div style="margin-top:10px"><a class="btn b3" style="display:block;padding:10px" href="${tvUrl(c)}" target="_blank">📺 ${c.name}-এর লাইভ টিভি দেখুন</a></div><iframe src="https://maps.google.com/maps?q=${encodeURIComponent(c.name)}&z=4&output=embed"></iframe>`;
-  mod.classList.add('on');
+async function show(code){
+  let c=data.find(x=>x.code===code),eco=await getEco(code),sn=localStorage.getItem('note_'+code)||'';
+  let geoZ=['RU','KZ','UZ','TM','KG','TJ','MN','BY'].includes(c.code)?'Heartland (স্থলকেন্দ্রিক)':(c.landlocked&&c.landlocked.startsWith('হ্যাঁ')?'Landlocked Buffer':'Rimland / Sea Power');
+  mbody.innerHTML=`<div style="display:flex;align-items:center;gap:10px"><img src="${c.flag}" style="width:60px;height:40px;border-radius:5px"><div><h2 style="color:#38bdf8">${c.name} (${c.cca3})</h2><small>${c.official}</small></div></div><table><tr><td>🏛️ রাজধানী</td><td><b>${c.capital}</b></td></tr><tr><td>👥 জনসংখ্যা ও ঘনত্ব</td><td><b>${c.population.toLocaleString()}</b> (${c.area?Math.round(c.population/c.area):0}/km²)</td></tr><tr><td>📈 GDP ও প্রবৃদ্ধি</td><td><b>${eco.gdp}</b> (${eco.rate})</td></tr><tr><td>💵 মাথাপিছু আয় ও মুদ্রাস্ফীতি</td><td><b>${eco.cap}</b> • ${eco.cpi}</td></tr><tr><td>🧭 জিওপলিটিক্যাল জোন</td><td><b>${geoZ}</b></td></tr><tr><td>🌊 সমুদ্র উপকূল</td><td>${c.landlocked||'তথ্য লোড হচ্ছে'}</td></tr><tr><td>📍 অক্ষাংশ-দ্রাঘিমাংশ</td><td>${c.latlng?.length?c.latlng[0]+'°, '+c.latlng[1]+'°':'N/A'}</td></tr><tr><td>🚧 সীমান্ত</td><td>${c.borders}</td></tr><tr><td>🏢 প্রধান কোম্পানি</td><td id="cCos">🔄 খোঁজা হচ্ছে...</td></tr></table><div style="margin-top:10px;background:#0f172a;padding:9px;border-radius:8px"><b style="color:#10b981;font-size:.82rem">📝 পার্সোনাল রিসার্চ নোট:</b><textarea id="nt_${code}" style="margin-top:5px;height:60px">${sn}</textarea><button class="btn-s" style="margin-top:5px;background:#10b981" onclick="localStorage.setItem('note_${code}',document.getElementById('nt_${code}').value);alert('✅ সেভ হয়েছে!')">💾 সেভ</button></div><iframe src="https://maps.google.com/maps?q=${encodeURIComponent(c.name)}&t=k&z=4&output=embed"></iframe>`;
+  mod.classList.add('on');loadCountryCos(c.code);
 }
-q.oninput=reg.onchange=srt.onchange=draw;startApp();
+function openCompare(){let o=data.map(c=>`<option value="${c.code}">${c.name}</option>`).join('');mbody.innerHTML=`<h3 style="color:#38bdf8;margin-bottom:8px">⚖️ ২ দেশের তুলনা</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><select id="cA" onchange="runCmp()">${o}</select><select id="cB" onchange="runCmp()">${o}</select></div><div id="cmpOut"></div>`;cA.value='IN';cB.value='CN';runCmp();mod.classList.add('on');}
+function runCmp(){let a=data.find(x=>x.code===cA.value),b=data.find(x=>x.code===cB.value);if(a&&b)cmpOut.innerHTML=`<table><tr><th>সূচক</th><th>${a.name}</th><th>${b.name}</th></tr><tr><td>রাজধানী</td><td>${a.capital}</td><td>${b.capital}</td></tr><tr><td>জনসংখ্যা</td><td>${a.population.toLocaleString()}</td><td>${b.population.toLocaleString()}</td></tr><tr><td>আয়তন</td><td>${a.area.toLocaleString()} km²</td><td>${b.area.toLocaleString()} km²</td></tr><tr><td>টিভি চ্যানেল</td><td>${a.tvChannels}</td><td>${b.tvChannels}</td></tr></table>`;}
+function exportNotes(){let a=document.createElement('a');a.href='data:text/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(localStorage));a.download='world_os_backup.json';a.click();}
+function importNotes(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);Object.keys(d).forEach(k=>localStorage.setItem(k,d[k]));alert('✅ রিস্টোর সম্পন্ন!');}catch(err){alert('❌ ভুল ফাইল');}};r.readAsText(f);}
+coQ.onkeydown=e=>{if(e.key==='Enter')findCo();};q.oninput=reg.onchange=srt.onchange=draw;startApp();
 </script></body></html>
